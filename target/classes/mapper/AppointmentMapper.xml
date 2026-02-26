@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.product.mapper.AppointmentMapper">
+
+    <resultMap id="BaseResultMap" type="com.product.entity.Appointment">
+        <id column="id" property="id" jdbcType="BIGINT"/>
+        <result column="appointment_no" property="appointmentNo" jdbcType="VARCHAR"/>
+        <result column="user_id" property="userId" jdbcType="BIGINT"/>
+        <result column="patient_name" property="patientName" jdbcType="VARCHAR"/>
+        <result column="patient_id_card" property="patientIdCard" jdbcType="VARCHAR"/>
+        <result column="patient_phone" property="patientPhone" jdbcType="VARCHAR"/>
+        <result column="doctor_id" property="doctorId" jdbcType="BIGINT"/>
+        <result column="department_id" property="departmentId" jdbcType="BIGINT"/>
+        <result column="schedule_id" property="scheduleId" jdbcType="BIGINT"/>
+        <result column="slot_id" property="slotId" jdbcType="BIGINT"/>
+        <result column="appointment_date" property="appointmentDate" jdbcType="DATE"/>
+        <result column="appointment_time" property="appointmentTime" jdbcType="TIME"/>
+        <result column="registration_fee" property="registrationFee" jdbcType="DOUBLE"/>
+        <result column="status" property="status" jdbcType="INTEGER"/>
+        <result column="cancel_reason" property="cancelReason" jdbcType="VARCHAR"/>
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP"/>
+        <result column="update_time" property="updateTime" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <resultMap id="AppointmentVOResultMap" type="com.product.vo.AppointmentVO">
+        <id column="id" property="id" jdbcType="BIGINT"/>
+        <result column="appointment_no" property="appointmentNo" jdbcType="VARCHAR"/>
+        <result column="user_id" property="userId" jdbcType="BIGINT"/>
+        <result column="patient_name" property="patientName" jdbcType="VARCHAR"/>
+        <result column="patient_id_card" property="patientIdCard" jdbcType="VARCHAR"/>
+        <result column="patient_phone" property="patientPhone" jdbcType="VARCHAR"/>
+        <result column="doctor_id" property="doctorId" jdbcType="BIGINT"/>
+        <result column="doctor_name" property="doctorName" jdbcType="VARCHAR"/>
+        <result column="doctor_avatar" property="doctorAvatar" jdbcType="VARCHAR"/>
+        <result column="department_id" property="departmentId" jdbcType="BIGINT"/>
+        <result column="department_name" property="departmentName" jdbcType="VARCHAR"/>
+        <result column="schedule_id" property="scheduleId" jdbcType="BIGINT"/>
+        <result column="slot_id" property="slotId" jdbcType="BIGINT"/>
+        <result column="appointment_date" property="appointmentDate" jdbcType="DATE"/>
+        <result column="appointment_time" property="appointmentTime" jdbcType="TIME"/>
+        <result column="registration_fee" property="registrationFee" jdbcType="DOUBLE"/>
+        <result column="status" property="status" jdbcType="INTEGER"/>
+        <result column="cancel_reason" property="cancelReason" jdbcType="VARCHAR"/>
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP"/>
+        <result column="update_time" property="updateTime" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, appointment_no, user_id, patient_name, patient_id_card, patient_phone, doctor_id, department_id, schedule_id, slot_id, appointment_date, appointment_time, registration_fee, status, cancel_reason, create_time, update_time
+    </sql>
+
+    <select id="selectById" parameterType="long" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM appointment
+        WHERE id = #{id}
+    </select>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM appointment
+        ORDER BY id DESC
+    </select>
+
+    <select id="selectByPage" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM appointment
+        ORDER BY id DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <select id="countTotal" resultType="integer">
+        SELECT COUNT(*)
+        FROM appointment
+    </select>
+
+    <insert id="insert" parameterType="com.product.entity.Appointment" useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+        INSERT INTO appointment
+        (appointment_no, user_id, patient_name, patient_id_card, patient_phone, doctor_id, department_id, schedule_id, slot_id, appointment_date, appointment_time, registration_fee, status, cancel_reason, create_time, update_time)
+        VALUES (#{appointmentNo,jdbcType=VARCHAR}, #{userId,jdbcType=BIGINT}, #{patientName,jdbcType=VARCHAR}, #{patientIdCard,jdbcType=VARCHAR}, #{patientPhone,jdbcType=VARCHAR}, #{doctorId,jdbcType=BIGINT}, #{departmentId,jdbcType=BIGINT}, #{scheduleId,jdbcType=BIGINT}, #{slotId,jdbcType=BIGINT}, #{appointmentDate,jdbcType=DATE}, #{appointmentTime,jdbcType=TIME}, #{registrationFee,jdbcType=DOUBLE}, #{status,jdbcType=INTEGER}, #{cancelReason,jdbcType=VARCHAR}, #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP})
+    </insert>
+
+    <update id="update" parameterType="com.product.entity.Appointment">
+        UPDATE appointment
+        SET
+            appointment_no = #{appointmentNo,jdbcType=VARCHAR},
+            user_id = #{userId,jdbcType=BIGINT},
+            patient_name = #{patientName,jdbcType=VARCHAR},
+            patient_id_card = #{patientIdCard,jdbcType=VARCHAR},
+            patient_phone = #{patientPhone,jdbcType=VARCHAR},
+            doctor_id = #{doctorId,jdbcType=BIGINT},
+            department_id = #{departmentId,jdbcType=BIGINT},
+            schedule_id = #{scheduleId,jdbcType=BIGINT},
+            slot_id = #{slotId,jdbcType=BIGINT},
+            appointment_date = #{appointmentDate,jdbcType=DATE},
+            appointment_time = #{appointmentTime,jdbcType=TIME},
+            registration_fee = #{registrationFee,jdbcType=DOUBLE},
+            status = #{status,jdbcType=INTEGER},
+            cancel_reason = #{cancelReason,jdbcType=VARCHAR},
+            create_time = #{createTime,jdbcType=TIMESTAMP},
+            update_time = #{updateTime,jdbcType=TIMESTAMP}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="long">
+        DELETE FROM appointment
+        WHERE id = #{id}
+    </delete>
+
+    <!-- 取消预约：仅更新状态与更新时间 -->
+    <update id="cancelById" parameterType="long">
+        UPDATE appointment
+        SET status = 3,
+            update_time = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <select id="selectByPageWithSearch" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM appointment
+        <where>
+            <if test="patientName != null and patientName != ''">
+                AND patient_name LIKE CONCAT('%', #{patientName}, '%')
+            </if>
+        </where>
+        ORDER BY id DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <select id="countTotalWithSearch" resultType="integer">
+        SELECT COUNT(*)
+        FROM appointment
+        <where>
+            <if test="patientName != null and patientName != ''">
+                AND patient_name LIKE CONCAT('%', #{patientName}, '%')
+            </if>
+        </where>
+    </select>
+
+    <!-- 分页查询预约信息（包含医生姓名和科室名称） -->
+    <select id="selectAppointmentVOByPage" resultMap="AppointmentVOResultMap">
+        SELECT a.*, d.name as doctor_name, d.avatar as doctor_avatar, dept.name as department_name
+        FROM appointment a
+        LEFT JOIN doctor d ON a.doctor_id = d.id
+        LEFT JOIN department dept ON a.department_id = dept.id
+        <where>
+            <if test="patientName != null and patientName != ''">
+                AND a.patient_name LIKE CONCAT('%', #{patientName}, '%')
+            </if>
+            <if test="appointmentNo != null and appointmentNo != ''">
+                AND a.appointment_no LIKE CONCAT('%', #{appointmentNo}, '%')
+            </if>
+            <if test="patientPhone != null and patientPhone != ''">
+                AND a.patient_phone LIKE CONCAT('%', #{patientPhone}, '%')
+            </if>
+            <if test="status != null">
+                AND a.status = #{status}
+            </if>
+        </where>
+        ORDER BY a.id DESC
+        LIMIT #{offset}, #{size}
+    </select>
+
+    <!-- 统计预约信息总数（包含医生姓名和科室名称） -->
+    <select id="countAppointmentVOTotal" resultType="java.lang.Integer">
+        SELECT COUNT(*)
+        FROM appointment a
+        LEFT JOIN doctor d ON a.doctor_id = d.id
+        LEFT JOIN department dept ON a.department_id = dept.id
+        <where>
+            <if test="patientName != null and patientName != ''">
+                AND a.patient_name LIKE CONCAT('%', #{patientName}, '%')
+            </if>
+            <if test="appointmentNo != null and appointmentNo != ''">
+                AND a.appointment_no LIKE CONCAT('%', #{appointmentNo}, '%')
+            </if>
+            <if test="patientPhone != null and patientPhone != ''">
+                AND a.patient_phone LIKE CONCAT('%', #{patientPhone}, '%')
+            </if>
+            <if test="status != null">
+                AND a.status = #{status}
+            </if>
+        </where>
+    </select>
+
+    <!-- 根据ID查询预约详情，包含医生姓名和科室名称 -->
+    <select id="selectAppointmentVOById" resultMap="AppointmentVOResultMap">
+        SELECT 
+            a.id, a.appointment_no, a.user_id, a.patient_name, a.patient_id_card, a.patient_phone,
+            a.doctor_id, d.name as doctor_name, d.avatar as doctor_avatar,
+            a.department_id, dept.name as department_name,
+            a.schedule_id, a.slot_id, a.appointment_date, a.appointment_time, a.registration_fee,
+            a.status, a.cancel_reason, a.create_time, a.update_time
+        FROM appointment a
+        LEFT JOIN doctor d ON a.doctor_id = d.id
+        LEFT JOIN department dept ON a.department_id = dept.id
+        WHERE a.id = #{id}
+    </select>
+
+    <!-- 根据医生ID分页查询预约VO -->
+    <select id="selectAppointmentVOByDoctorId" resultMap="AppointmentVOResultMap">
+        SELECT a.*, d.name as doctor_name, d.avatar as doctor_avatar, dept.name as department_name
+        FROM appointment a
+        LEFT JOIN doctor d ON a.doctor_id = d.id
+        LEFT JOIN department dept ON a.department_id = dept.id
+        WHERE a.doctor_id = #{doctorId}
+        <if test="appointmentDate != null and appointmentDate != ''">
+            AND a.appointment_date = #{appointmentDate}
+        </if>
+        <if test="patientName != null and patientName != ''">
+            AND a.patient_name LIKE CONCAT('%', #{patientName}, '%')
+        </if>
+        <if test="status != null">
+            AND a.status = #{status}
+        </if>
+        ORDER BY a.appointment_date DESC, a.appointment_time DESC
+        LIMIT #{offset}, #{size}
+    </select>
+
+    <!-- 根据医生ID统计预约总数 -->
+    <select id="countAppointmentByDoctorId" resultType="java.lang.Integer">
+        SELECT COUNT(*)
+        FROM appointment a
+        WHERE a.doctor_id = #{doctorId}
+        <if test="appointmentDate != null and appointmentDate != ''">
+            AND a.appointment_date = #{appointmentDate}
+        </if>
+        <if test="patientName != null and patientName != ''">
+            AND a.patient_name LIKE CONCAT('%', #{patientName}, '%')
+        </if>
+        <if test="status != null">
+            AND a.status = #{status}
+        </if>
+    </select>
+
+    <!-- 根据排班ID查询预约信息 -->
+    <select id="selectByScheduleId" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List" />
+        FROM appointment
+        WHERE schedule_id = #{scheduleId}
+          AND status != 3
+    </select>
+
+    <!-- 根据排班ID和时段ID统计预约数量 -->
+    <select id="countByScheduleIdAndSlotId" resultType="java.lang.Integer">
+        SELECT COUNT(*)
+        FROM appointment
+        WHERE schedule_id = #{scheduleId}
+          AND slot_id = #{slotId}
+          AND status != 3
+    </select>
+
+</mapper>

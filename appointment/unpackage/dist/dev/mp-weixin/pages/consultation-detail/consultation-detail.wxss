@@ -1,0 +1,461 @@
+
+.consultation-detail-container.data-v-8dfb6c57 {
+	min-height: 100vh;
+	background: #f5f5f5;
+	padding-bottom: 120rpx;
+}
+
+/* 顶部导航 */
+.nav-header.data-v-8dfb6c57 {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	height: 88rpx;
+	padding: 0 30rpx;
+	background: white;
+	box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+}
+.nav-back.data-v-8dfb6c57 {
+	width: 60rpx;
+	height: 60rpx;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+}
+.back-icon.data-v-8dfb6c57 {
+	font-size: 36rpx;
+	color: #333;
+}
+.nav-title.data-v-8dfb6c57 {
+	font-size: 36rpx;
+	font-weight: bold;
+	color: #333;
+}
+.nav-placeholder.data-v-8dfb6c57 {
+	width: 60rpx;
+}
+
+/* 加载状态 */
+.loading-container.data-v-8dfb6c57 {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding: 100rpx 0;
+}
+.loading-spinner.data-v-8dfb6c57 {
+	width: 60rpx;
+	height: 60rpx;
+	border: 4rpx solid #f3f3f3;
+	border-top: 4rpx solid #667eea;
+	border-radius: 50%;
+	animation: spin-8dfb6c57 1s linear infinite;
+	margin-bottom: 30rpx;
+}
+@keyframes spin-8dfb6c57 {
+0% { transform: rotate(0deg);
+}
+100% { transform: rotate(360deg);
+}
+}
+.loading-text.data-v-8dfb6c57 {
+	font-size: 28rpx;
+	color: #999;
+}
+
+/* 详情内容 */
+.detail-content.data-v-8dfb6c57 {
+	padding: 20rpx;
+}
+
+/* 卡片通用样式 */
+.status-card.data-v-8dfb6c57,
+.doctor-card.data-v-8dfb6c57,
+.patient-card.data-v-8dfb6c57,
+.complaint-card.data-v-8dfb6c57,
+.conversation-card.data-v-8dfb6c57,
+.diagnosis-card.data-v-8dfb6c57,
+.fee-card.data-v-8dfb6c57 {
+	background: white;
+	border-radius: 20rpx;
+	padding: 30rpx;
+	margin-bottom: 20rpx;
+	box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+.card-title.data-v-8dfb6c57 {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 24rpx;
+	padding-bottom: 16rpx;
+	border-bottom: 2rpx solid #f0f0f0;
+}
+.title-text.data-v-8dfb6c57 {
+	font-size: 32rpx;
+	font-weight: bold;
+	color: #333;
+}
+
+/* 状态卡片 */
+.status-header.data-v-8dfb6c57 {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 24rpx;
+}
+.status-badge.data-v-8dfb6c57 {
+	padding: 12rpx 24rpx;
+	border-radius: 30rpx;
+	font-size: 24rpx;
+	color: white;
+}
+.status-waiting.data-v-8dfb6c57 {
+	background: #ffc107;
+}
+.status-ongoing.data-v-8dfb6c57 {
+	background: #28a745;
+}
+.status-completed.data-v-8dfb6c57 {
+	background: #6c757d;
+}
+.status-cancelled.data-v-8dfb6c57 {
+	background: #dc3545;
+}
+.consultation-number.data-v-8dfb6c57 {
+	font-size: 24rpx;
+	color: #666;
+}
+.time-info.data-v-8dfb6c57 {
+	display: flex;
+	flex-direction: column;
+	gap: 12rpx;
+}
+.time-item.data-v-8dfb6c57 {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+.time-label.data-v-8dfb6c57 {
+	font-size: 26rpx;
+	color: #666;
+}
+.time-value.data-v-8dfb6c57 {
+	font-size: 26rpx;
+	color: #333;
+	font-weight: bold;
+}
+
+/* 医生信息 */
+.doctor-info.data-v-8dfb6c57 {
+	display: flex;
+	align-items: center;
+	gap: 24rpx;
+}
+.doctor-avatar.data-v-8dfb6c57 {
+	width: 100rpx;
+	height: 100rpx;
+	border-radius: 50%;
+	border: 2rpx solid #f0f0f0;
+}
+.doctor-details.data-v-8dfb6c57 {
+	display: flex;
+	flex-direction: column;
+	gap: 8rpx;
+	flex: 1;
+}
+.doctor-name.data-v-8dfb6c57 {
+	font-size: 32rpx;
+	font-weight: bold;
+	color: #333;
+}
+.doctor-title.data-v-8dfb6c57 {
+	font-size: 26rpx;
+	color: #666;
+}
+.department-name.data-v-8dfb6c57 {
+	font-size: 24rpx;
+	color: #999;
+}
+.doctor-stats.data-v-8dfb6c57 {
+	display: flex;
+	gap: 20rpx;
+	margin-top: 8rpx;
+}
+.stat-item.data-v-8dfb6c57 {
+	font-size: 22rpx;
+	color: #007AFF;
+	background: #f0f8ff;
+	padding: 4rpx 12rpx;
+	border-radius: 12rpx;
+}
+
+/* 患者信息 */
+.patient-info.data-v-8dfb6c57 {
+	display: flex;
+	flex-direction: column;
+	gap: 16rpx;
+}
+.info-row.data-v-8dfb6c57 {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+.info-label.data-v-8dfb6c57 {
+	font-size: 26rpx;
+	color: #666;
+	width: 120rpx;
+	flex-shrink: 0;
+}
+.info-value.data-v-8dfb6c57 {
+	font-size: 26rpx;
+	color: #333;
+	flex: 1;
+	text-align: right;
+}
+
+/* 主诉信息 */
+.complaint-content.data-v-8dfb6c57 {
+	margin-bottom: 20rpx;
+}
+.complaint-text.data-v-8dfb6c57 {
+	font-size: 28rpx;
+	color: #333;
+	line-height: 1.6;
+}
+.symptom-details.data-v-8dfb6c57 {
+	margin-top: 20rpx;
+	padding-top: 20rpx;
+	border-top: 2rpx solid #f0f0f0;
+}
+.detail-label.data-v-8dfb6c57 {
+	font-size: 26rpx;
+	color: #666;
+	margin-bottom: 12rpx;
+	display: block;
+}
+.symptom-list.data-v-8dfb6c57 {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12rpx;
+}
+.symptom-tag.data-v-8dfb6c57 {
+	padding: 8rpx 16rpx;
+	background: #f0f8ff;
+	border: 2rpx solid #007AFF;
+	border-radius: 20rpx;
+}
+.symptom-text.data-v-8dfb6c57 {
+	font-size: 24rpx;
+	color: #007AFF;
+}
+
+/* 问诊记录 */
+.message-count.data-v-8dfb6c57 {
+	font-size: 24rpx;
+	color: #999;
+}
+.message-list.data-v-8dfb6c57 {
+	display: flex;
+	flex-direction: column;
+	gap: 24rpx;
+}
+.message-item.data-v-8dfb6c57 {
+	display: flex;
+	gap: 16rpx;
+}
+.message-item.message-right.data-v-8dfb6c57 {
+	flex-direction: row-reverse;
+}
+.message-avatar.data-v-8dfb6c57 {
+	flex-shrink: 0;
+}
+.avatar-img.data-v-8dfb6c57 {
+	width: 60rpx;
+	height: 60rpx;
+	border-radius: 50%;
+	border: 2rpx solid #f0f0f0;
+}
+.message-content.data-v-8dfb6c57 {
+	flex: 1;
+	max-width: 500rpx;
+}
+.message-header.data-v-8dfb6c57 {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 8rpx;
+}
+.message-right .message-header.data-v-8dfb6c57 {
+	flex-direction: row-reverse;
+}
+.sender-name.data-v-8dfb6c57 {
+	font-size: 22rpx;
+	color: #666;
+}
+.message-time.data-v-8dfb6c57 {
+	font-size: 20rpx;
+	color: #999;
+}
+.message-bubble.data-v-8dfb6c57 {
+	padding: 16rpx 20rpx;
+	border-radius: 20rpx;
+	background: #f8f9fa;
+	max-width: 100%;
+	word-wrap: break-word;
+}
+.message-bubble.bubble-right.data-v-8dfb6c57 {
+	background: #667eea;
+}
+.message-text.data-v-8dfb6c57 {
+	font-size: 26rpx;
+	color: #333;
+	line-height: 1.5;
+}
+.bubble-right .message-text.data-v-8dfb6c57 {
+	color: white;
+}
+.message-image.data-v-8dfb6c57 {
+	max-width: 200rpx;
+	max-height: 200rpx;
+	border-radius: 12rpx;
+	cursor: pointer;
+}
+.prescription-message.data-v-8dfb6c57 {
+	padding: 20rpx;
+	background: #f0f8ff;
+	border: 2rpx solid #007AFF;
+	border-radius: 16rpx;
+	text-align: center;
+}
+.prescription-header.data-v-8dfb6c57 {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8rpx;
+	margin-bottom: 12rpx;
+}
+.prescription-icon.data-v-8dfb6c57 {
+	font-size: 32rpx;
+}
+.prescription-title.data-v-8dfb6c57 {
+	font-size: 28rpx;
+	font-weight: bold;
+	color: #007AFF;
+}
+.prescription-desc.data-v-8dfb6c57 {
+	font-size: 24rpx;
+	color: #666;
+	margin-bottom: 16rpx;
+	display: block;
+}
+.view-prescription-btn.data-v-8dfb6c57 {
+	padding: 12rpx 24rpx;
+	background: #007AFF;
+	color: white;
+	border: none;
+	border-radius: 20rpx;
+	font-size: 24rpx;
+}
+
+/* 诊断结果 */
+.diagnosis-content.data-v-8dfb6c57 {
+	display: flex;
+	flex-direction: column;
+	gap: 20rpx;
+}
+.diagnosis-item.data-v-8dfb6c57 {
+	display: flex;
+	align-items: flex-start;
+	gap: 12rpx;
+}
+.diagnosis-label.data-v-8dfb6c57 {
+	font-size: 26rpx;
+	color: #666;
+	flex-shrink: 0;
+	width: 120rpx;
+}
+.diagnosis-text.data-v-8dfb6c57 {
+	font-size: 26rpx;
+	color: #007AFF;
+	font-weight: bold;
+	flex: 1;
+}
+.suggestion-text.data-v-8dfb6c57,
+.followup-text.data-v-8dfb6c57 {
+	font-size: 26rpx;
+	color: #333;
+	line-height: 1.5;
+	flex: 1;
+}
+
+/* 费用信息 */
+.fee-details.data-v-8dfb6c57 {
+	display: flex;
+	flex-direction: column;
+	gap: 16rpx;
+}
+.fee-item.data-v-8dfb6c57 {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+.fee-label.data-v-8dfb6c57 {
+	font-size: 26rpx;
+	color: #666;
+}
+.fee-value.data-v-8dfb6c57 {
+	font-size: 26rpx;
+	color: #333;
+}
+.fee-total.data-v-8dfb6c57 {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding-top: 16rpx;
+	border-top: 2rpx solid #f0f0f0;
+	margin-top: 8rpx;
+}
+.total-label.data-v-8dfb6c57 {
+	font-size: 28rpx;
+	font-weight: bold;
+	color: #333;
+}
+.total-value.data-v-8dfb6c57 {
+	font-size: 32rpx;
+	font-weight: bold;
+	color: #ff6b35;
+}
+
+/* 底部操作 */
+.bottom-actions.data-v-8dfb6c57 {
+	position: fixed;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	padding: 20rpx 30rpx;
+	background: white;
+	border-top: 2rpx solid #f0f0f0;
+	display: flex;
+	gap: 20rpx;
+	box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+.action-btn.data-v-8dfb6c57 {
+	flex: 1;
+	height: 80rpx;
+	border-radius: 40rpx;
+	font-size: 28rpx;
+	border: none;
+	transition: all 0.3s ease;
+}
+.secondary-btn.data-v-8dfb6c57 {
+	background: #f8f9fa;
+	color: #666;
+	border: 2rpx solid #e9ecef;
+}
+.primary-btn.data-v-8dfb6c57 {
+	background: #667eea;
+	color: white;
+}
+.action-btn.data-v-8dfb6c57:active {
+	transform: scale(0.95);
+}

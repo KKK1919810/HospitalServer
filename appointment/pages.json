@@ -1,0 +1,236 @@
+{
+	"pages": [
+		{
+			"path": "pages/index/index",
+			"style": {
+				"navigationBarTitleText": "医院预约",
+				"navigationBarBackgroundColor": "#007AFF",
+				"navigationBarTextStyle": "white"
+			}
+		},
+		{
+			"path": "pages/login/login",
+			"style": {
+				"navigationBarTitleText": "登录"
+			}
+		},
+		{
+			"path": "pages/register/register",
+			"style": {
+				"navigationBarTitleText": "注册"
+			}
+		},
+		{
+			"path": "pages/profile/profile",
+			"style": {
+				"navigationBarTitleText": "个人中心"
+			}
+		},
+		{
+			"path": "pages/departments/departments",
+			"style": {
+				"navigationBarTitleText": "科室列表"
+			}
+		},
+		{
+			"path": "pages/doctors/doctors",
+			"style": {
+				"navigationBarTitleText": "医生列表"
+			}
+		},
+		{
+			"path": "pages/doctor-detail/doctor-detail",
+			"style": {
+				"navigationBarTitleText": "医生详情"
+			}
+		},
+		{
+			"path": "pages/appointment/appointment",
+			"style": {
+				"navigationBarTitleText": "预约挂号"
+			}
+		},
+		{
+			"path": "pages/appointment-list/appointment-list",
+			"style": {
+				"navigationBarTitleText": "我的预约"
+			}
+		},
+		{
+			"path": "pages/appointment-detail/appointment-detail",
+			"style": {
+				"navigationBarTitleText": "预约详情"
+			}
+		},
+		{
+			"path": "pages/consultation/consultation",
+			"style": {
+				"navigationBarTitleText": "在线问诊",
+				"enablePullDownRefresh": true
+			}
+		},
+		{
+			"path": "pages/consultation-list/consultation-list",
+			"style": {
+				"navigationBarTitleText": "问诊记录"
+			}
+		},
+		{
+			"path": "pages/consultation-detail/consultation-detail",
+			"style": {
+				"navigationBarTitleText": "问诊详情"
+			}
+		},
+		{
+			"path": "pages/consultation-input/consultation-input",
+			"style": {
+				"navigationBarTitleText": "问诊信息输入"
+			}
+		},
+		{
+			"path": "pages/consultation-select/consultation-select",
+			"style": {
+				"navigationBarTitleText": "选择问诊方式"
+			}
+		},
+		{
+			"path": "pages/edit-profile/edit-profile",
+			"style": {
+				"navigationBarTitleText": "编辑个人信息"
+			}
+		},
+		{
+			"path": "pages/change-password/change-password",
+			"style": {
+				"navigationBarTitleText": "修改密码"
+			}
+		},
+		{
+			"path": "pages/settings/settings",
+			"style": {
+				"navigationBarTitleText": "设置"
+			}
+		},
+		{
+			"path": "pages/help/help",
+			"style": {
+				"navigationBarTitleText": "帮助中心"
+			}
+		},
+		{
+			"path": "pages/about/about",
+			"style": {
+				"navigationBarTitleText": "关于我们"
+			}
+		},
+		{
+			"path": "pages/article-detail/article-detail",
+			"style": {
+				"navigationBarTitleText": "文章详情",
+				"navigationBarBackgroundColor": "#007AFF",
+				"navigationBarTextStyle": "white"
+			}
+		},
+		{
+			"path": "pages/pharmacy/pharmacy",
+			"style": {
+				"navigationBarTitleText": "在线购药",
+				"navigationBarBackgroundColor": "#007AFF",
+				"navigationBarTextStyle": "white"
+			}
+		},
+		{
+			"path": "pages/medicine/medicine",
+			"style": {
+				"navigationBarTitleText": "药品查询"
+			}
+		},
+		{
+			"path": "pages/medicine-detail/medicine-detail",
+			"style": {
+				"navigationBarTitleText": "药品详情"
+			}
+		},
+		{
+			"path": "pages/cart/cart",
+			"style": {
+				"navigationBarTitleText": "购物车"
+			}
+		},
+		{
+			"path": "pages/order/order",
+			"style": {
+				"navigationBarTitleText": "订单确认"
+			}
+		},
+		{
+			"path": "pages/order-confirm/order-confirm",
+			"style": {
+				"navigationBarTitleText": "订单确认"
+			}
+		},
+		{
+			"path": "pages/order-list/order-list",
+			"style": {
+				"navigationBarTitleText": "我的订单"
+			}
+		},
+		{
+			"path": "pages/payment/payment",
+			"style": {
+				"navigationBarTitleText": "支付订单"
+			}
+		},
+		{
+			"path": "pages/payment-result/payment-result",
+			"style": {
+				"navigationBarTitleText": "支付结果"
+			}
+		},
+		{
+			"path": "pages/order-detail/order-detail",
+			"style": {
+				"navigationBarTitleText": "订单详情"
+			}
+		}
+	],
+	"globalStyle": {
+		"navigationBarTextStyle": "white",
+		"navigationBarTitleText": "医院预约系统",
+		"navigationBarBackgroundColor": "#007AFF",
+		"backgroundColor": "#F5F5F5"
+	},
+	"tabBar": {
+		"color": "#7A7E83",
+		"selectedColor": "#007AFF",
+		"borderStyle": "black",
+		"backgroundColor": "#ffffff",
+		"list": [
+			{
+				"pagePath": "pages/index/index",
+				"iconPath": "static/tabbar/home.png",
+				"selectedIconPath": "static/tabbar/home-active.png",
+				"text": "首页"
+			},
+			{
+				"pagePath": "pages/consultation-select/consultation-select",
+				"iconPath": "static/tabbar/consultation.png",
+				"selectedIconPath": "static/tabbar/consultation-active.png",
+				"text": "问诊"
+			},
+			{
+				"pagePath": "pages/pharmacy/pharmacy",
+				"iconPath": "static/tabbar/medicine.png",
+				"selectedIconPath": "static/tabbar/medicine-active.png",
+				"text": "购药"
+			},
+			{
+				"pagePath": "pages/profile/profile",
+				"iconPath": "static/tabbar/profile.png",
+				"selectedIconPath": "static/tabbar/profile-active.png",
+				"text": "我的"
+			}
+		]
+	},
+	"uniIdRouter": {}
+}

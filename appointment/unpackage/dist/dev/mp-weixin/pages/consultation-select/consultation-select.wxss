@@ -1,0 +1,330 @@
+
+.consultation-select-container.data-v-57d819ce {
+	min-height: 100vh;
+	background: #f5f5f5;
+	padding-bottom: calc(40rpx + env(safe-area-inset-bottom));
+	display: flex;
+	flex-direction: column;
+}
+
+/* 顶部导航 */
+.nav-header.data-v-57d819ce {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	height: 88rpx;
+	padding: 0 30rpx;
+	background: white;
+	box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+}
+.nav-back.data-v-57d819ce {
+	width: 60rpx;
+	height: 60rpx;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+}
+.back-icon.data-v-57d819ce {
+	font-size: 36rpx;
+	color: #333;
+}
+.nav-title.data-v-57d819ce {
+	font-size: 36rpx;
+	font-weight: bold;
+	color: #333;
+}
+.nav-placeholder.data-v-57d819ce {
+	width: 60rpx;
+}
+
+/* 问诊说明卡片 */
+.consultation-info-card.data-v-57d819ce {
+	background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+	margin: 20rpx;
+	border-radius: 20rpx;
+	padding: 40rpx;
+	color: white;
+}
+.info-header.data-v-57d819ce {
+	display: flex;
+	align-items: center;
+	margin-bottom: 20rpx;
+}
+.info-icon.data-v-57d819ce {
+	font-size: 48rpx;
+	margin-right: 20rpx;
+}
+.info-title.data-v-57d819ce {
+	font-size: 40rpx;
+	font-weight: bold;
+}
+.info-desc.data-v-57d819ce {
+	font-size: 28rpx;
+	line-height: 1.6;
+	margin-bottom: 30rpx;
+	opacity: 0.9;
+}
+.info-features.data-v-57d819ce {
+	display: flex;
+	justify-content: space-between;
+}
+.feature-item.data-v-57d819ce {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	flex: 1;
+}
+.feature-icon.data-v-57d819ce {
+	font-size: 32rpx;
+	margin-bottom: 8rpx;
+}
+.feature-text.data-v-57d819ce {
+	font-size: 24rpx;
+	opacity: 0.9;
+}
+
+/* 主要内容区域 */
+.main-content.data-v-57d819ce {
+	display: flex;
+	flex: 1;
+	min-height: 0; /* 允许flex子项收缩 */
+	margin: 20rpx;
+	background: white;
+	border-radius: 20rpx;
+	box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+	overflow: hidden;
+}
+
+/* 左侧科室导航 */
+.department-sidebar.data-v-57d819ce {
+	width: 200rpx;
+	background: #f8f9fa;
+	border-right: 2rpx solid #e9ecef;
+}
+.department-scroll.data-v-57d819ce {
+	height: 100%;
+}
+.department-item.data-v-57d819ce {
+	padding: 30rpx 20rpx;
+	border-bottom: 2rpx solid #e9ecef;
+	transition: all 0.3s ease;
+	cursor: pointer;
+	position: relative;
+}
+.department-item.data-v-57d819ce:last-child {
+	border-bottom: none;
+}
+.department-item.active.data-v-57d819ce {
+	background: #667eea;
+	color: white;
+}
+.department-item.active.data-v-57d819ce::after {
+	content: '';
+	position: absolute;
+	right: 0;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 6rpx;
+	height: 40rpx;
+	background: #667eea;
+	border-radius: 6rpx 0 0 6rpx;
+}
+.dept-name.data-v-57d819ce {
+	font-size: 26rpx;
+	color: #333;
+	text-align: center;
+	line-height: 1.4;
+	word-break: break-all;
+}
+.department-item.active .dept-name.data-v-57d819ce {
+	color: white;
+	font-weight: bold;
+}
+
+/* 右侧医生内容 */
+.doctors-content.data-v-57d819ce {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+}
+.doctors-scroll.data-v-57d819ce {
+	flex: 1;
+	padding: 30rpx;
+	padding-bottom: 80rpx;
+}
+
+/* 科室标题 */
+.department-title.data-v-57d819ce {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 30rpx;
+	padding-bottom: 20rpx;
+	border-bottom: 2rpx solid #e9ecef;
+}
+.department-title .title-text.data-v-57d819ce {
+	font-size: 32rpx;
+	font-weight: bold;
+	color: #333;
+}
+.online-count.data-v-57d819ce {
+	font-size: 24rpx;
+	color: #52c41a;
+	background: rgba(82, 196, 26, 0.1);
+	padding: 8rpx 16rpx;
+	border-radius: 16rpx;
+}
+.doctors-list.data-v-57d819ce {
+	display: flex;
+	flex-direction: column;
+	gap: 20rpx;
+}
+.doctor-card.data-v-57d819ce {
+	background: #f8f9fa;
+	border-radius: 16rpx;
+	padding: 30rpx;
+	border: 2rpx solid transparent;
+	transition: all 0.3s ease;
+	cursor: pointer;
+}
+.doctor-card.data-v-57d819ce:hover {
+	border-color: #667eea;
+	box-shadow: 0 4rpx 20rpx rgba(102, 126, 234, 0.2);
+}
+.doctor-info.data-v-57d819ce {
+	display: flex;
+	margin-bottom: 20rpx;
+}
+.doctor-avatar-section.data-v-57d819ce {
+	position: relative;
+	margin-right: 30rpx;
+}
+.doctor-avatar.data-v-57d819ce {
+	width: 120rpx;
+	height: 120rpx;
+	border-radius: 50%;
+	border: 4rpx solid #f0f0f0;
+}
+.online-status.data-v-57d819ce {
+	position: absolute;
+	bottom: 0;
+	right: 0;
+	display: flex;
+	align-items: center;
+	padding: 4rpx 12rpx;
+	background: #f5f5f5;
+	border-radius: 16rpx;
+	border: 2rpx solid white;
+}
+.online-status.online.data-v-57d819ce {
+	background: rgba(82, 196, 26, 0.1);
+}
+.status-dot.data-v-57d819ce {
+	width: 12rpx;
+	height: 12rpx;
+	border-radius: 50%;
+	background: #ccc;
+	margin-right: 8rpx;
+}
+.online-status.online .status-dot.data-v-57d819ce {
+	background: #52c41a;
+}
+.status-text.data-v-57d819ce {
+	font-size: 20rpx;
+	color: #666;
+}
+.online-status.online .status-text.data-v-57d819ce {
+	color: #52c41a;
+}
+.doctor-details.data-v-57d819ce {
+	flex: 1;
+}
+.doctor-header.data-v-57d819ce {
+	display: flex;
+	align-items: center;
+	margin-bottom: 12rpx;
+}
+.doctor-name.data-v-57d819ce {
+	font-size: 32rpx;
+	font-weight: bold;
+	color: #333;
+	margin-right: 16rpx;
+}
+.title-badge.data-v-57d819ce {
+	padding: 4rpx 12rpx;
+	background: linear-gradient(135deg, #f0f4ff 0%, #e8f0fe 100%);
+	border: 2rpx solid #667eea;
+	border-radius: 12rpx;
+}
+.title-text.data-v-57d819ce {
+	font-size: 20rpx;
+	color: #667eea;
+	font-weight: bold;
+}
+.department-name.data-v-57d819ce {
+	font-size: 26rpx;
+	color: #666;
+	margin-bottom: 16rpx;
+}
+.doctor-stats.data-v-57d819ce {
+	display: flex;
+	gap: 30rpx;
+	margin-bottom: 16rpx;
+}
+.stat-item.data-v-57d819ce {
+	display: flex;
+	align-items: center;
+	gap: 8rpx;
+}
+.stat-label.data-v-57d819ce {
+	font-size: 24rpx;
+	color: #999;
+}
+.stat-value.data-v-57d819ce {
+	font-size: 24rpx;
+	color: #333;
+	font-weight: bold;
+}
+.doctor-specialty.data-v-57d819ce {
+	font-size: 24rpx;
+	color: #666;
+	line-height: 1.4;
+}
+.consultation-action.data-v-57d819ce {
+	display: flex;
+	justify-content: flex-end;
+}
+.consultation-btn.data-v-57d819ce {
+	padding: 16rpx 40rpx;
+	background: linear-gradient(135deg, #52c41a 0%, #389e0d 100%);
+	color: white;
+	border: none;
+	border-radius: 30rpx;
+	font-size: 28rpx;
+	font-weight: bold;
+	transition: all 0.3s ease;
+}
+.consultation-btn.disabled.data-v-57d819ce {
+	background: #ccc;
+	cursor: not-allowed;
+}
+
+/* 无医生提示 */
+.no-doctors.data-v-57d819ce {
+	text-align: center;
+	padding: 80rpx 0;
+}
+.no-doctors-icon.data-v-57d819ce {
+	font-size: 120rpx;
+	margin-bottom: 30rpx;
+}
+.no-doctors-text.data-v-57d819ce {
+	font-size: 32rpx;
+	color: #666;
+	margin-bottom: 16rpx;
+}
+.no-doctors-tip.data-v-57d819ce {
+	font-size: 26rpx;
+	color: #999;
+}

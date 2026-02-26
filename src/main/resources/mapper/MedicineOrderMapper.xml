@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.product.mapper.MedicineOrderMapper">
+
+    <resultMap id="BaseResultMap" type="com.product.entity.MedicineOrder">
+        <id column="id" property="id" jdbcType="BIGINT"/>
+        <result column="order_no" property="orderNo" jdbcType="VARCHAR"/>
+        <result column="user_id" property="userId" jdbcType="BIGINT"/>
+        <result column="user_name" property="userName" jdbcType="VARCHAR"/>
+        <result column="receiver_name" property="receiverName" jdbcType="VARCHAR"/>
+        <result column="receiver_phone" property="receiverPhone" jdbcType="VARCHAR"/>
+        <result column="receiver_address" property="receiverAddress" jdbcType="VARCHAR"/>
+        <result column="total_amount" property="totalAmount" jdbcType="DOUBLE"/>
+        <result column="actual_amount" property="actualAmount" jdbcType="DOUBLE"/>
+        <result column="status" property="status" jdbcType="INTEGER"/>
+        <result column="payment_time" property="paymentTime" jdbcType="TIMESTAMP"/>
+        <result column="shipping_time" property="shippingTime" jdbcType="TIMESTAMP"/>
+        <result column="delivery_time" property="deliveryTime" jdbcType="TIMESTAMP"/>
+        <result column="cancel_reason" property="cancelReason" jdbcType="VARCHAR"/>
+        <result column="remark" property="remark" jdbcType="VARCHAR"/>
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP"/>
+        <result column="update_time" property="updateTime" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, order_no, user_id, receiver_name, receiver_phone, receiver_address, total_amount, actual_amount, status, payment_time, shipping_time, delivery_time, cancel_reason, remark, create_time, update_time
+    </sql>
+
+    <select id="selectById" parameterType="long" resultMap="BaseResultMap">
+        SELECT mo.id, mo.order_no, mo.user_id, u.real_name as user_name, mo.receiver_name, mo.receiver_phone, 
+               mo.receiver_address, mo.total_amount, mo.actual_amount, mo.status, mo.payment_time, 
+               mo.shipping_time, mo.delivery_time, mo.cancel_reason, mo.remark, mo.create_time, mo.update_time
+        FROM medicine_order mo
+        LEFT JOIN users u ON mo.user_id = u.id
+        WHERE mo.id = #{id}
+    </select>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM medicine_order
+        ORDER BY id DESC
+    </select>
+
+    <select id="selectByPage" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM medicine_order
+        ORDER BY id DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <select id="countTotal" resultType="integer">
+        SELECT COUNT(*)
+        FROM medicine_order
+    </select>
+
+    <insert id="insert" parameterType="com.product.entity.MedicineOrder" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO medicine_order
+        (order_no, user_id, receiver_name, receiver_phone, receiver_address, total_amount, actual_amount, status, payment_time, shipping_time, delivery_time, cancel_reason, remark)
+        VALUES (#{orderNo,jdbcType=VARCHAR}, #{userId,jdbcType=BIGINT}, #{receiverName,jdbcType=VARCHAR}, #{receiverPhone,jdbcType=VARCHAR}, #{receiverAddress,jdbcType=VARCHAR}, #{totalAmount,jdbcType=DOUBLE}, #{actualAmount,jdbcType=DOUBLE}, #{status,jdbcType=INTEGER}, #{paymentTime,jdbcType=TIMESTAMP}, #{shippingTime,jdbcType=TIMESTAMP}, #{deliveryTime,jdbcType=TIMESTAMP}, #{cancelReason,jdbcType=VARCHAR}, #{remark,jdbcType=VARCHAR})
+    </insert>
+
+    <update id="update" parameterType="com.product.entity.MedicineOrder">
+        UPDATE medicine_order
+        SET
+            order_no = #{orderNo,jdbcType=VARCHAR},
+            user_id = #{userId,jdbcType=BIGINT},
+            receiver_name = #{receiverName,jdbcType=VARCHAR},
+            receiver_phone = #{receiverPhone,jdbcType=VARCHAR},
+            receiver_address = #{receiverAddress,jdbcType=VARCHAR},
+            total_amount = #{totalAmount,jdbcType=DOUBLE},
+            actual_amount = #{actualAmount,jdbcType=DOUBLE},
+            status = #{status,jdbcType=INTEGER},
+            payment_time = #{paymentTime,jdbcType=TIMESTAMP},
+            shipping_time = #{shippingTime,jdbcType=TIMESTAMP},
+            delivery_time = #{deliveryTime,jdbcType=TIMESTAMP},
+            cancel_reason = #{cancelReason,jdbcType=VARCHAR},
+            remark = #{remark,jdbcType=VARCHAR},
+            create_time = #{createTime,jdbcType=TIMESTAMP},
+            update_time = #{updateTime,jdbcType=TIMESTAMP}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="long">
+        DELETE FROM medicine_order
+        WHERE id = #{id}
+    </delete>
+
+    <select id="selectByPageWithUserId" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM medicine_order
+        WHERE user_id = #{userId}
+        ORDER BY id DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <select id="selectByPageWithSearch" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM medicine_order
+        <where>
+            <if test="userId != null">
+                AND user_id = #{userId}
+            </if>
+            <if test="receiverName != null and receiverName != ''">
+                AND receiver_name LIKE CONCAT('%', #{receiverName}, '%')
+            </if>
+            <if test="receiverAddress != null and receiverAddress != ''">
+                AND receiver_address LIKE CONCAT('%', #{receiverAddress}, '%')
+            </if>
+            <if test="status != null">
+                AND status = #{status}
+            </if>
+        </where>
+        ORDER BY id DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <select id="countTotalWithUserId" resultType="integer">
+        SELECT COUNT(*)
+        FROM medicine_order
+        WHERE user_id = #{userId}
+    </select>
+
+    <select id="countTotalWithSearch" resultType="integer">
+        SELECT COUNT(*)
+        FROM medicine_order
+        <where>
+            <if test="userId != null">
+                AND user_id = #{userId}
+            </if>
+            <if test="receiverName != null and receiverName != ''">
+                AND receiver_name LIKE CONCAT('%', #{receiverName}, '%')
+            </if>
+            <if test="receiverAddress != null and receiverAddress != ''">
+                AND receiver_address LIKE CONCAT('%', #{receiverAddress}, '%')
+            </if>
+            <if test="status != null">
+                AND status = #{status}
+            </if>
+        </where>
+    </select>
+
+</mapper>

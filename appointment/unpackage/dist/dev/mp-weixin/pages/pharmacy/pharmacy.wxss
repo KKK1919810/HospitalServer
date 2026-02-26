@@ -1,0 +1,1103 @@
+
+.pharmacy-container.data-v-9d207fff {
+	min-height: 100vh;
+	background: #f8f9fa;
+}
+
+/* 搜索头部 */
+.search-header.data-v-9d207fff {
+	display: flex;
+	align-items: center;
+	padding: 24rpx 32rpx;
+	background: white;
+	box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
+	gap: 24rpx;
+	border-bottom: 1rpx solid #eee;
+}
+.search-box.data-v-9d207fff {
+	flex: 1;
+	display: flex;
+	align-items: center;
+	background: #f8f9fa;
+	border-radius: 32rpx;
+	padding: 0 24rpx;
+	height: 76rpx;
+	border: 2rpx solid transparent;
+	transition: all 0.3s ease;
+}
+.search-box.data-v-9d207fff:focus-within {
+	border-color: #667eea;
+	background: white;
+	box-shadow: 0 4rpx 12rpx rgba(102, 126, 234, 0.15);
+}
+.search-icon.data-v-9d207fff {
+	font-size: 30rpx;
+	color: #999;
+	margin-right: 16rpx;
+}
+.search-input.data-v-9d207fff {
+	flex: 1;
+	font-size: 30rpx;
+	color: #333;
+	height: 100%;
+	border: none;
+	background: transparent;
+	outline: none;
+}
+.search-btn.data-v-9d207fff {
+	padding: 0 24rpx;
+	height: 56rpx;
+	background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+	border-radius: 28rpx;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin-left: 16rpx;
+	box-shadow: 0 4rpx 12rpx rgba(102, 126, 234, 0.3);
+	transition: all 0.3s ease;
+}
+.search-btn.data-v-9d207fff:active {
+	transform: translateY(2rpx);
+	box-shadow: 0 2rpx 8rpx rgba(102, 126, 234, 0.3);
+}
+.search-text.data-v-9d207fff {
+	font-size: 26rpx;
+	color: white;
+	font-weight: 500;
+}
+.header-actions.data-v-9d207fff {
+	display: flex;
+	align-items: center;
+	gap: 20rpx;
+}
+.cart-icon.data-v-9d207fff {
+	position: relative;
+	width: 60rpx;
+	height: 60rpx;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+}
+.cart-text.data-v-9d207fff {
+	font-size: 32rpx;
+}
+.cart-badge.data-v-9d207fff {
+	position: absolute;
+	top: -8rpx;
+	right: -8rpx;
+	min-width: 32rpx;
+	height: 32rpx;
+	background: #ff4757;
+	border-radius: 16rpx;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0 8rpx;
+}
+.badge-text.data-v-9d207fff {
+	font-size: 20rpx;
+	color: white;
+	line-height: 1;
+}
+
+/* 轮播图 */
+.banner-section.data-v-9d207fff {
+	padding: 20rpx;
+}
+.banner-swiper.data-v-9d207fff {
+	height: 300rpx;
+	border-radius: 20rpx;
+	overflow: hidden;
+}
+.banner-image.data-v-9d207fff {
+	width: 100%;
+	height: 100%;
+	border-radius: 20rpx;
+}
+
+/* 通用区块样式 */
+.section-title.data-v-9d207fff {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 30rpx 30rpx 20rpx;
+}
+.title-text.data-v-9d207fff {
+	font-size: 32rpx;
+	font-weight: bold;
+	color: #333;
+}
+.title-line.data-v-9d207fff {
+	flex: 1;
+	height: 2rpx;
+	background: linear-gradient(to right, #667eea, transparent);
+	margin-left: 20rpx;
+}
+.more-btn.data-v-9d207fff {
+	display: flex;
+	align-items: center;
+	gap: 8rpx;
+	cursor: pointer;
+}
+.more-text.data-v-9d207fff {
+	font-size: 24rpx;
+	color: #666;
+}
+.more-arrow.data-v-9d207fff {
+	font-size: 20rpx;
+	color: #666;
+}
+
+/* 主要内容区域 */
+.main-content.data-v-9d207fff {
+	display: flex;
+	height: calc(100vh - 120rpx);
+	background: white;
+	padding-bottom: 140rpx;
+}
+
+/* 左侧分类导航 */
+.category-sidebar.data-v-9d207fff {
+	width: 200rpx;
+	background: #f8f9fa;
+	border-right: 1rpx solid #e9ecef;
+}
+.category-scroll.data-v-9d207fff {
+	height: 100%;
+}
+.category-item.data-v-9d207fff {
+	padding: 30rpx 20rpx;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 12rpx;
+	border-bottom: 1rpx solid #e9ecef;
+	cursor: pointer;
+	transition: all 0.3s ease;
+}
+.category-item.active.data-v-9d207fff {
+	background: white;
+	border-right: 4rpx solid #667eea;
+	position: relative;
+}
+.category-item.active.data-v-9d207fff::before {
+	content: '';
+	position: absolute;
+	left: 0;
+	top: 0;
+	bottom: 0;
+	width: 4rpx;
+	background: #667eea;
+}
+.category-icon.data-v-9d207fff {
+	width: 60rpx;
+	height: 60rpx;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: white;
+	border-radius: 12rpx;
+	box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+.category-item.active .category-icon.data-v-9d207fff {
+	background: #667eea;
+}
+.icon-text.data-v-9d207fff {
+	font-size: 28rpx;
+}
+.category-item.active .icon-text.data-v-9d207fff {
+	filter: grayscale(1) brightness(10);
+}
+.category-name.data-v-9d207fff {
+	font-size: 22rpx;
+	color: #666;
+	text-align: center;
+	line-height: 1.2;
+}
+.category-item.active .category-name.data-v-9d207fff {
+	color: #667eea;
+	font-weight: bold;
+}
+
+/* 右侧药品内容 */
+.medicine-content.data-v-9d207fff {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+}
+.medicine-scroll.data-v-9d207fff {
+	flex: 1;
+	height: 100%;
+}
+.category-title.data-v-9d207fff {
+	padding: 30rpx;
+	background: white;
+	border-bottom: 1rpx solid #e9ecef;
+	sticky: top;
+	z-index: 10;
+}
+.category-title .title-text.data-v-9d207fff {
+	font-size: 32rpx;
+	font-weight: bold;
+	color: #333;
+}
+
+/* 药品列表 */
+.medicine-list.data-v-9d207fff {
+	padding: 24rpx;
+	background: #f8f9fa;
+}
+.medicine-item.data-v-9d207fff {
+	display: flex;
+	align-items: center;
+	padding: 24rpx;
+	margin-bottom: 16rpx;
+	background: white;
+	border-radius: 20rpx;
+	box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+	cursor: pointer;
+	transition: all 0.3s ease;
+	border: 1rpx solid #f0f0f0;
+}
+.medicine-item.data-v-9d207fff:hover {
+	transform: translateY(-4rpx);
+	box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.12);
+	border-color: #667eea;
+}
+.medicine-item.data-v-9d207fff:active {
+	transform: translateY(-2rpx);
+}
+.medicine-image.data-v-9d207fff {
+	width: 128rpx;
+	height: 128rpx;
+	border-radius: 16rpx;
+	margin-right: 24rpx;
+	background: #f8f9fa;
+	border: 2rpx solid #f0f0f0;
+}
+.medicine-info.data-v-9d207fff {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	height: 160rpx;
+	padding: 8rpx 0;
+}
+.medicine-name.data-v-9d207fff {
+	font-size: 30rpx;
+	font-weight: 600;
+	color: #2c3e50;
+	line-height: 1.3;
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	margin-bottom: 8rpx;
+}
+.medicine-spec.data-v-9d207fff {
+	font-size: 24rpx;
+	color: #7f8c8d;
+	background: #f8f9fa;
+	padding: 6rpx 10rpx;
+	border-radius: 6rpx;
+	display: inline-block;
+	max-width: -webkit-fit-content;
+	max-width: fit-content;
+	margin-bottom: 8rpx;
+}
+.medicine-bottom.data-v-9d207fff {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	width: 100%;
+}
+.price-section.data-v-9d207fff {
+	display: flex;
+	align-items: center;
+	gap: 12rpx;
+}
+.current-price.data-v-9d207fff {
+	font-size: 32rpx;
+	font-weight: 700;
+	color: #ff4757;
+}
+.original-price.data-v-9d207fff {
+	font-size: 22rpx;
+	color: #999;
+	text-decoration: line-through;
+}
+
+/* 药品操作区域 */
+.medicine-actions.data-v-9d207fff {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+}
+.quantity-control.data-v-9d207fff {
+	display: flex;
+	align-items: center;
+	gap: 12rpx;
+	background: #f8f9fa;
+	border-radius: 25rpx;
+	padding: 8rpx 12rpx;
+}
+.quantity-btn.data-v-9d207fff {
+	width: 40rpx;
+	height: 40rpx;
+	border-radius: 20rpx;
+	background: #667eea;
+	color: white;
+	border: none;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 24rpx;
+	font-weight: bold;
+	cursor: pointer;
+}
+.quantity-text.data-v-9d207fff {
+	font-size: 24rpx;
+	font-weight: bold;
+	color: #333;
+	min-width: 30rpx;
+	text-align: center;
+}
+.add-cart-btn.data-v-9d207fff {
+	width: 50rpx;
+	height: 50rpx;
+	border-radius: 25rpx;
+	background: #667eea;
+	color: white;
+	border: none;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 28rpx;
+	font-weight: bold;
+	cursor: pointer;
+	transition: all 0.3s ease;
+}
+.add-cart-btn.data-v-9d207fff:hover {
+	background: #5a67d8;
+	transform: scale(1.1);
+}
+.add-text.data-v-9d207fff {
+	color: white;
+	font-size: 28rpx;
+}
+
+/* 底部购物车 */
+.bottom-cart.data-v-9d207fff {
+	position: fixed;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	height: 120rpx;
+	background: white;
+	border-top: 1rpx solid #e9ecef;
+	display: flex;
+	align-items: center;
+	padding: 0 30rpx;
+	box-shadow: 0 -2rpx 10rpx rgba(0, 0, 0, 0.1);
+	z-index: 100;
+}
+.cart-info.data-v-9d207fff {
+	flex: 1;
+	display: flex;
+	align-items: center;
+	gap: 20rpx;
+	cursor: pointer;
+}
+.cart-icon-wrapper.data-v-9d207fff {
+	position: relative;
+	width: 80rpx;
+	height: 80rpx;
+	background: #667eea;
+	border-radius: 40rpx;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-shadow: 0 4rpx 12rpx rgba(102, 126, 234, 0.3);
+}
+.cart-icon-wrapper.empty.data-v-9d207fff {
+	background: #ccc;
+	box-shadow: 0 4rpx 12rpx rgba(204, 204, 204, 0.3);
+}
+.cart-icon.data-v-9d207fff {
+	font-size: 36rpx;
+	color: white;
+}
+.cart-count.data-v-9d207fff {
+	position: absolute;
+	top: -12rpx;
+	right: -12rpx;
+	min-width: 36rpx;
+	height: 36rpx;
+	border-radius: 18rpx;
+	background: #ff4757;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.count-text.data-v-9d207fff {
+	font-size: 22rpx;
+	color: white;
+	font-weight: bold;
+}
+.cart-price.data-v-9d207fff {
+	display: flex;
+	flex-direction: column;
+	gap: 4rpx;
+}
+.price-label.data-v-9d207fff {
+	font-size: 24rpx;
+	color: #666;
+}
+.total-price.data-v-9d207fff {
+	font-size: 32rpx;
+	font-weight: bold;
+	color: #ff4757;
+}
+.checkout-btn.data-v-9d207fff {
+	padding: 0 40rpx;
+	height: 70rpx;
+	background: #667eea;
+	border-radius: 35rpx;
+	border: none;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	transition: all 0.3s ease;
+}
+.checkout-btn.data-v-9d207fff:disabled {
+	background: #ccc;
+	cursor: not-allowed;
+}
+.checkout-btn.data-v-9d207fff:hover:not(:disabled) {
+	background: #5a67d8;
+	transform: translateY(-2rpx);
+}
+.checkout-text.data-v-9d207fff {
+	font-size: 28rpx;
+	color: white;
+	font-weight: bold;
+}
+
+/* 购物车详情弹窗 */
+.cart-detail-mask.data-v-9d207fff {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background: rgba(0, 0, 0, 0.5);
+	z-index: 1000;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+}
+.cart-detail.data-v-9d207fff {
+	background: white;
+	border-radius: 20rpx 20rpx 0 0;
+	max-height: 80vh;
+	display: flex;
+	flex-direction: column;
+	animation: slideUp-9d207fff 0.3s ease;
+}
+.cart-detail-content.data-v-9d207fff {
+	background: white;
+	border-radius: 20rpx 20rpx 0 0;
+	max-height: 80vh;
+	display: flex;
+	flex-direction: column;
+	animation: slideUp-9d207fff 0.3s ease;
+}
+@keyframes slideUp-9d207fff {
+from {
+		transform: translateY(100%);
+}
+to {
+		transform: translateY(0);
+}
+}
+.cart-header.data-v-9d207fff {
+	padding: 30rpx;
+	border-bottom: 1rpx solid #e9ecef;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+.cart-title.data-v-9d207fff {
+	font-size: 32rpx;
+	font-weight: bold;
+	color: #333;
+}
+.clear-cart.data-v-9d207fff {
+	font-size: 24rpx;
+	color: #ff4757;
+	background: none;
+	border: none;
+	cursor: pointer;
+}
+.cart-list.data-v-9d207fff {
+	flex: 1;
+	overflow-y: auto;
+	padding: 20rpx;
+	max-height: 400rpx;
+}
+.cart-item.data-v-9d207fff {
+	display: flex;
+	align-items: center;
+	padding: 20rpx;
+	margin-bottom: 20rpx;
+	background: #f8f9fa;
+	border-radius: 16rpx;
+}
+.cart-item-image.data-v-9d207fff {
+	width: 100rpx;
+	height: 100rpx;
+	border-radius: 12rpx;
+	margin-right: 20rpx;
+	background: white;
+}
+.cart-item-info.data-v-9d207fff {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 8rpx;
+}
+.cart-item-name.data-v-9d207fff {
+	font-size: 26rpx;
+	font-weight: bold;
+	color: #333;
+}
+.cart-item-spec.data-v-9d207fff {
+	font-size: 22rpx;
+	color: #666;
+}
+.cart-item-price.data-v-9d207fff {
+	font-size: 24rpx;
+	color: #ff4757;
+	font-weight: bold;
+}
+.cart-item-control.data-v-9d207fff {
+	display: flex;
+	align-items: center;
+	gap: 12rpx;
+}
+.control-btn.data-v-9d207fff {
+	width: 50rpx;
+	height: 50rpx;
+	border: 2rpx solid #e9ecef;
+	background: #f8f9fa;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 24rpx;
+	color: #333;
+	font-weight: bold;
+	transition: all 0.3s ease;
+}
+.control-btn.data-v-9d207fff:active {
+	background: #e9ecef;
+}
+.control-quantity.data-v-9d207fff {
+	font-size: 24rpx;
+	color: #333;
+	font-weight: bold;
+	min-width: 40rpx;
+	text-align: center;
+}
+.cart-item-actions.data-v-9d207fff {
+	display: flex;
+	align-items: center;
+	gap: 12rpx;
+}
+.cart-detail-footer.data-v-9d207fff {
+	padding: 30rpx;
+	border-top: 1rpx solid #e9ecef;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+.cart-total-info.data-v-9d207fff {
+	display: flex;
+	flex-direction: column;
+	gap: 8rpx;
+}
+.cart-total-count.data-v-9d207fff {
+	font-size: 24rpx;
+	color: #666;
+}
+.cart-total-price.data-v-9d207fff {
+	font-size: 36rpx;
+	font-weight: bold;
+	color: #ff4757;
+}
+
+/* 空购物车详情 */
+.empty-cart-detail.data-v-9d207fff {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: 100rpx 40rpx;
+	text-align: center;
+}
+.empty-cart-icon.data-v-9d207fff {
+	font-size: 120rpx;
+	margin-bottom: 30rpx;
+	opacity: 0.3;
+}
+.empty-cart-text.data-v-9d207fff {
+	font-size: 32rpx;
+	color: #999;
+	margin-bottom: 15rpx;
+}
+.empty-cart-tip.data-v-9d207fff {
+	font-size: 26rpx;
+	color: #ccc;
+}
+
+/* 加载状态 */
+.loading-container.data-v-9d207fff {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 60rpx;
+}
+.loading-text.data-v-9d207fff {
+	font-size: 24rpx;
+	color: #666;
+}
+
+/* 空状态 */
+.empty-container.data-v-9d207fff {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: 100rpx 60rpx;
+}
+.empty-icon.data-v-9d207fff {
+	font-size: 120rpx;
+	color: #ccc;
+	margin-bottom: 30rpx;
+}
+.empty-text.data-v-9d207fff {
+	font-size: 28rpx;
+	color: #666;
+	text-align: center;
+	line-height: 1.5;
+}
+
+/* 药品分类 */
+.category-section.data-v-9d207fff {
+	background: white;
+	margin: 20rpx;
+	border-radius: 20rpx;
+	padding-bottom: 30rpx;
+}
+.category-grid.data-v-9d207fff {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 30rpx;
+	padding: 0 30rpx;
+}
+.category-item.data-v-9d207fff {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 12rpx;
+	cursor: pointer;
+	transition: all 0.3s ease;
+}
+.category-item.data-v-9d207fff:active {
+	transform: scale(0.95);
+}
+.category-icon.data-v-9d207fff {
+	width: 80rpx;
+	height: 80rpx;
+	background: linear-gradient(135deg, #667eea, #764ba2);
+	border-radius: 20rpx;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-shadow: 0 8rpx 20rpx rgba(102, 126, 234, 0.3);
+}
+.icon-text.data-v-9d207fff {
+	font-size: 36rpx;
+}
+.category-name.data-v-9d207fff {
+	font-size: 24rpx;
+	color: #333;
+	text-align: center;
+}
+
+/* 热销药品 */
+.hot-medicines-section.data-v-9d207fff {
+	background: white;
+	margin: 20rpx;
+	border-radius: 20rpx;
+	padding-bottom: 30rpx;
+}
+.hot-medicines-scroll.data-v-9d207fff {
+	white-space: nowrap;
+	padding: 0 30rpx;
+}
+.hot-medicines-list.data-v-9d207fff {
+	display: flex;
+	gap: 20rpx;
+}
+.medicine-card.data-v-9d207fff {
+	width: 280rpx;
+	background: #f8f9fa;
+	border-radius: 16rpx;
+	padding: 20rpx;
+	flex-shrink: 0;
+	box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+	transition: all 0.3s ease;
+	cursor: pointer;
+}
+.medicine-card.data-v-9d207fff:active {
+	transform: translateY(2rpx);
+}
+.card-medicine-image.data-v-9d207fff {
+	width: 100%;
+	height: 160rpx;
+	border-radius: 12rpx;
+	margin-bottom: 16rpx;
+}
+.card-medicine-info.data-v-9d207fff {
+	display: flex;
+	flex-direction: column;
+	gap: 8rpx;
+}
+.card-medicine-name.data-v-9d207fff {
+	font-size: 26rpx;
+	font-weight: bold;
+	color: #333;
+	line-height: 1.3;
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+.card-medicine-spec.data-v-9d207fff {
+	font-size: 22rpx;
+	color: #666;
+}
+.price-section.data-v-9d207fff {
+	display: flex;
+	align-items: baseline;
+	gap: 8rpx;
+	margin: 8rpx 0;
+}
+.current-price.data-v-9d207fff {
+	font-size: 28rpx;
+	font-weight: bold;
+	color: #ff6b35;
+}
+.original-price.data-v-9d207fff {
+	font-size: 22rpx;
+	color: #999;
+	text-decoration: line-through;
+}
+.card-medicine-actions.data-v-9d207fff {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-top: 12rpx;
+}
+.sales-info.data-v-9d207fff {
+	flex: 1;
+}
+.sales-text.data-v-9d207fff {
+	font-size: 20rpx;
+	color: #999;
+}
+.add-cart-btn.data-v-9d207fff {
+	width: 50rpx;
+	height: 50rpx;
+	background: #667eea;
+	border: none;
+	border-radius: 25rpx;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-shadow: 0 4rpx 12rpx rgba(102, 126, 234, 0.3);
+}
+.add-text.data-v-9d207fff {
+	font-size: 24rpx;
+	color: white;
+	font-weight: bold;
+}
+
+/* 搜索结果 */
+.search-results.data-v-9d207fff {
+	padding: 24rpx;
+	padding-bottom: 164rpx;
+	background: #f8f9fa;
+	min-height: calc(100vh - 120rpx);
+}
+.results-header.data-v-9d207fff {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 0 16rpx 24rpx;
+	background: white;
+	border-radius: 16rpx;
+	margin-bottom: 24rpx;
+	padding: 24rpx;
+	box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+}
+.results-title.data-v-9d207fff {
+	font-size: 34rpx;
+	font-weight: 600;
+	color: #2c3e50;
+}
+.results-count.data-v-9d207fff {
+	font-size: 26rpx;
+	color: #7f8c8d;
+	background: #ecf0f1;
+	padding: 8rpx 16rpx;
+	border-radius: 20rpx;
+}
+.search-list.data-v-9d207fff {
+	display: flex;
+	flex-direction: column;
+	gap: 16rpx;
+}
+.search-medicine-item.data-v-9d207fff {
+	background: white;
+	border-radius: 20rpx;
+	padding: 24rpx;
+	display: flex;
+	gap: 24rpx;
+	box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+	transition: all 0.3s ease;
+	cursor: pointer;
+	border: 1rpx solid #f0f0f0;
+}
+.search-medicine-item.data-v-9d207fff:hover {
+	transform: translateY(-4rpx);
+	box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.12);
+	border-color: #667eea;
+}
+.search-medicine-item.data-v-9d207fff:active {
+	transform: translateY(-2rpx);
+}
+.search-medicine-image.data-v-9d207fff {
+	width: 128rpx;
+	height: 128rpx;
+	border-radius: 16rpx;
+	flex-shrink: 0;
+	background: #f8f9fa;
+	border: 2rpx solid #f0f0f0;
+}
+.search-medicine-content.data-v-9d207fff {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	height: 128rpx;
+	padding: 8rpx 0;
+	margin-left: 24rpx;
+}
+.search-medicine-name.data-v-9d207fff {
+	font-size: 30rpx;
+	font-weight: 600;
+	color: #2c3e50;
+	line-height: 1.3;
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	margin-bottom: 8rpx;
+}
+.search-medicine-spec.data-v-9d207fff {
+	font-size: 24rpx;
+	color: #7f8c8d;
+	background: #f8f9fa;
+	padding: 6rpx 10rpx;
+	border-radius: 6rpx;
+	display: inline-block;
+	max-width: -webkit-fit-content;
+	max-width: fit-content;
+	margin-bottom: 8rpx;
+}
+.search-medicine-bottom.data-v-9d207fff {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	width: 100%;
+}
+.search-price-section.data-v-9d207fff {
+	display: flex;
+	align-items: center;
+	gap: 12rpx;
+}
+.search-current-price.data-v-9d207fff {
+	font-size: 32rpx;
+	font-weight: 700;
+	color: #ff4757;
+}
+.search-original-price.data-v-9d207fff {
+	font-size: 26rpx;
+	color: #bdc3c7;
+	text-decoration: line-through;
+}
+.search-medicine-actions.data-v-9d207fff {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+}
+.search-add-cart-btn.data-v-9d207fff {
+	padding: 12rpx 24rpx;
+	background: #667eea;
+	color: white;
+	border: none;
+	border-radius: 20rpx;
+	font-size: 24rpx;
+}
+.search-add-text.data-v-9d207fff {
+	color: white;
+}
+
+/* 加载状态 */
+.loading-container.data-v-9d207fff {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding: 60rpx 0;
+}
+.loading-spinner.data-v-9d207fff {
+	width: 60rpx;
+	height: 60rpx;
+	border: 4rpx solid #f3f3f3;
+	border-top: 4rpx solid #667eea;
+	border-radius: 50%;
+	animation: spin-9d207fff 1s linear infinite;
+	margin-bottom: 20rpx;
+}
+@keyframes spin-9d207fff {
+0% { transform: rotate(0deg);
+}
+100% { transform: rotate(360deg);
+}
+}
+.loading-text.data-v-9d207fff {
+	font-size: 28rpx;
+	color: #999;
+}
+
+/* 空状态 */
+.empty-search.data-v-9d207fff {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding: 80rpx 0;
+}
+.empty-icon.data-v-9d207fff {
+	font-size: 100rpx;
+	margin-bottom: 20rpx;
+	opacity: 0.5;
+}
+.empty-text.data-v-9d207fff {
+	font-size: 28rpx;
+	color: #666;
+	margin-bottom: 12rpx;
+}
+.empty-tip.data-v-9d207fff {
+	font-size: 24rpx;
+	color: #999;
+}
+
+/* 推荐药品 */
+.recommended-section.data-v-9d207fff {
+	background: white;
+	margin: 20rpx;
+	border-radius: 20rpx;
+	padding-bottom: 30rpx;
+}
+.recommended-grid.data-v-9d207fff {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 20rpx;
+	padding: 0 30rpx;
+}
+.recommended-item.data-v-9d207fff {
+	background: #f8f9fa;
+	border-radius: 16rpx;
+	padding: 20rpx;
+	box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+	transition: all 0.3s ease;
+	cursor: pointer;
+	position: relative;
+}
+.recommended-item.data-v-9d207fff:active {
+	transform: translateY(2rpx);
+}
+.recommended-image.data-v-9d207fff {
+	width: 100%;
+	height: 140rpx;
+	border-radius: 12rpx;
+	margin-bottom: 16rpx;
+}
+.recommended-info.data-v-9d207fff {
+	display: flex;
+	flex-direction: column;
+	gap: 8rpx;
+}
+.recommended-name.data-v-9d207fff {
+	font-size: 26rpx;
+	font-weight: bold;
+	color: #333;
+	line-height: 1.3;
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+.recommended-spec.data-v-9d207fff {
+	font-size: 22rpx;
+	color: #666;
+}
+.recommended-price.data-v-9d207fff {
+	display: flex;
+	align-items: baseline;
+	gap: 8rpx;
+	margin: 8rpx 0;
+}
+.recommended-current-price.data-v-9d207fff {
+	font-size: 28rpx;
+	font-weight: bold;
+	color: #ff6b35;
+}
+.recommended-original-price.data-v-9d207fff {
+	font-size: 22rpx;
+	color: #999;
+	text-decoration: line-through;
+}
+.recommended-add-btn.data-v-9d207fff {
+	position: absolute;
+	bottom: 20rpx;
+	right: 20rpx;
+	width: 50rpx;
+	height: 50rpx;
+	background: #667eea;
+	border: none;
+	border-radius: 25rpx;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-shadow: 0 4rpx 12rpx rgba(102, 126, 234, 0.3);
+}
+.recommended-add-text.data-v-9d207fff {
+	font-size: 24rpx;
+	color: white;
+	font-weight: bold;
+}

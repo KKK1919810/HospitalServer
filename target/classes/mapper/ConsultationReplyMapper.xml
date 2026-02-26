@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.product.mapper.ConsultationReplyMapper">
+
+    <resultMap id="BaseResultMap" type="com.product.entity.ConsultationReply">
+        <id column="id" property="id" jdbcType="BIGINT"/>
+        <result column="consultation_id" property="consultationId" jdbcType="BIGINT"/>
+        <result column="doctor_id" property="doctorId" jdbcType="BIGINT"/>
+        <result column="content" property="content" jdbcType="VARCHAR"/>
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <resultMap id="ReplyWithDoctorResultMap" type="com.product.entity.ConsultationReply">
+        <id column="id" property="id" jdbcType="BIGINT"/>
+        <result column="consultation_id" property="consultationId" jdbcType="BIGINT"/>
+        <result column="doctor_id" property="doctorId" jdbcType="BIGINT"/>
+        <result column="content" property="content" jdbcType="VARCHAR"/>
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP"/>
+        <result column="doctor_name" property="doctorName" jdbcType="VARCHAR"/>
+        <result column="doctor_avatar" property="doctorAvatar" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, consultation_id, doctor_id, content, create_time
+    </sql>
+
+    <select id="selectById" parameterType="long" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM consultation_reply
+        WHERE id = #{id}
+    </select>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM consultation_reply
+        ORDER BY id DESC
+    </select>
+
+    <select id="selectByPage" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM consultation_reply
+        ORDER BY id DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <select id="countTotal" resultType="integer">
+        SELECT COUNT(*)
+        FROM consultation_reply
+    </select>
+
+    <insert id="insert" parameterType="com.product.entity.ConsultationReply" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO consultation_reply (
+            consultation_id,
+            doctor_id,
+            content,
+            create_time
+        ) VALUES (
+            #{consultationId,jdbcType=BIGINT},
+            #{doctorId,jdbcType=BIGINT},
+            #{content,jdbcType=VARCHAR},
+            #{createTime,jdbcType=TIMESTAMP}
+        )
+    </insert>
+
+    <update id="update" parameterType="com.product.entity.ConsultationReply">
+        UPDATE consultation_reply
+        SET 
+            consultation_id = #{consultationId,jdbcType=BIGINT},
+            doctor_id = #{doctorId,jdbcType=BIGINT},
+            content = #{content,jdbcType=VARCHAR},
+            create_time = #{createTime,jdbcType=TIMESTAMP}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="long">
+        DELETE FROM consultation_reply
+        WHERE id = #{id}
+    </delete>
+
+    <!-- 根据问诊ID查询回复列表 -->
+    <select id="selectByConsultationId" parameterType="long" resultMap="ReplyWithDoctorResultMap">
+        SELECT cr.id, cr.consultation_id, cr.doctor_id, cr.content, cr.create_time,
+               d.name as doctor_name, d.avatar as doctor_avatar
+        FROM consultation_reply cr
+        LEFT JOIN doctor d ON cr.doctor_id = d.id
+        WHERE cr.consultation_id = #{consultationId}
+        ORDER BY cr.create_time ASC
+    </select>
+
+    <!-- 根据医生ID查询回复列表 -->
+    <select id="selectByDoctorId" parameterType="long" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM consultation_reply
+        WHERE doctor_id = #{doctorId}
+        ORDER BY create_time DESC
+    </select>
+
+</mapper>

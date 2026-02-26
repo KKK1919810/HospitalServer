@@ -1,0 +1,197 @@
+
+.appointment-container.data-v-ef2dfbea {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+}
+.content.data-v-ef2dfbea {
+  padding: 20rpx;
+  padding-bottom: 200rpx;
+}
+.doctor-info.data-v-ef2dfbea {
+  background: white;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.1);
+}
+.doctor-avatar.data-v-ef2dfbea {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 60rpx;
+  margin-right: 30rpx;
+}
+.doctor-details.data-v-ef2dfbea {
+  flex: 1;
+}
+.doctor-name.data-v-ef2dfbea {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin-bottom: 10rpx;
+}
+.doctor-title.data-v-ef2dfbea {
+  font-size: 28rpx;
+  color: #666;
+  display: block;
+  margin-bottom: 8rpx;
+}
+.doctor-department.data-v-ef2dfbea {
+  font-size: 26rpx;
+  color: #999;
+  display: block;
+  margin-bottom: 10rpx;
+}
+.doctor-fee.data-v-ef2dfbea {
+  font-size: 32rpx;
+  color: #ff6b35;
+  font-weight: bold;
+  display: block;
+}
+.section.data-v-ef2dfbea {
+  background: white;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.1);
+}
+.section-title.data-v-ef2dfbea {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 30rpx;
+  display: block;
+}
+.date-scroll.data-v-ef2dfbea {
+  white-space: nowrap;
+}
+.date-list.data-v-ef2dfbea {
+  display: flex;
+  gap: 20rpx;
+}
+.date-item.data-v-ef2dfbea {
+  min-width: 120rpx;
+  padding: 20rpx 15rpx;
+  border: 2rpx solid #e0e0e0;
+  border-radius: 12rpx;
+  text-align: center;
+  background: white;
+}
+.date-item.active.data-v-ef2dfbea {
+  border-color: #007aff;
+  background: #007aff;
+  color: white;
+}
+.date-text.data-v-ef2dfbea {
+  font-size: 28rpx;
+  display: block;
+  margin-bottom: 8rpx;
+}
+.weekday-text.data-v-ef2dfbea {
+  font-size: 24rpx;
+  opacity: 0.8;
+  display: block;
+}
+.period-section.data-v-ef2dfbea {
+  margin-bottom: 40rpx;
+}
+.period-section.data-v-ef2dfbea:last-child {
+  margin-bottom: 0;
+}
+.period-title.data-v-ef2dfbea {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 20rpx;
+  display: block;
+}
+.time-grid.data-v-ef2dfbea {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15rpx;
+}
+.time-slot.data-v-ef2dfbea {
+  padding: 20rpx 10rpx;
+  border: 2rpx solid #e0e0e0;
+  border-radius: 8rpx;
+  text-align: center;
+  font-size: 26rpx;
+  background: white;
+}
+.time-slot.active.data-v-ef2dfbea {
+  border-color: #007aff;
+  background: #007aff;
+  color: white;
+}
+.time-slot.disabled.data-v-ef2dfbea {
+  background: #f5f5f5;
+  color: #ccc;
+  border-color: #f0f0f0;
+}
+.form-item.data-v-ef2dfbea {
+  margin-bottom: 30rpx;
+}
+.label.data-v-ef2dfbea {
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 15rpx;
+  display: block;
+}
+.input.data-v-ef2dfbea {
+  width: 100%;
+  height: 80rpx;
+  border: 2rpx solid #e0e0e0;
+  border-radius: 8rpx;
+  padding: 0 20rpx;
+  font-size: 28rpx;
+  background: white;
+}
+.textarea.data-v-ef2dfbea {
+  width: 100%;
+  min-height: 120rpx;
+  border: 2rpx solid #e0e0e0;
+  border-radius: 8rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+  background: white;
+}
+.bottom-bar.data-v-ef2dfbea {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: white;
+  padding: 20rpx 30rpx;
+  border-top: 1rpx solid #e0e0e0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 -2rpx 12rpx rgba(0,0,0,0.1);
+}
+.price-info.data-v-ef2dfbea {
+  display: flex;
+  align-items: center;
+}
+.price-label.data-v-ef2dfbea {
+  font-size: 28rpx;
+  color: #666;
+}
+.price-value.data-v-ef2dfbea {
+  font-size: 36rpx;
+  color: #ff6b35;
+  font-weight: bold;
+}
+.confirm-btn.data-v-ef2dfbea {
+  width: 200rpx;
+  height: 80rpx;
+  background: linear-gradient(135deg, #007aff, #0056cc);
+  color: white;
+  border: none;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+}
+.confirm-btn.data-v-ef2dfbea:active {
+  opacity: 0.8;
+}

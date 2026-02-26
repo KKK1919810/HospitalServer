@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.product.mapper.DoctorScheduleMapper">
+
+    <resultMap id="BaseResultMap" type="com.product.entity.DoctorSchedule">
+        <id column="id" property="id" jdbcType="BIGINT"/>
+        <result column="doctor_id" property="doctorId" jdbcType="BIGINT"/>
+        <result column="schedule_date" property="scheduleDate" jdbcType="DATE"/>
+        <result column="time_period" property="timePeriod" jdbcType="INTEGER"/>
+        <result column="start_time" property="startTime" jdbcType="TIME"/>
+        <result column="end_time" property="endTime" jdbcType="TIME"/>
+        <result column="total_slots" property="totalSlots" jdbcType="INTEGER"/>
+        <result column="available_slots" property="availableSlots" jdbcType="INTEGER"/>
+        <result column="slot_duration" property="slotDuration" jdbcType="INTEGER"/>
+        <result column="status" property="status" jdbcType="INTEGER"/>
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP"/>
+        <result column="update_time" property="updateTime" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <resultMap id="DoctorScheduleVOResultMap" type="com.product.vo.DoctorScheduleVO">
+        <id column="id" property="id" jdbcType="BIGINT"/>
+        <result column="doctor_id" property="doctorId" jdbcType="BIGINT"/>
+        <result column="schedule_date" property="scheduleDate" jdbcType="DATE"/>
+        <result column="time_period" property="timePeriod" jdbcType="INTEGER"/>
+        <result column="start_time" property="startTime" jdbcType="TIME"/>
+        <result column="end_time" property="endTime" jdbcType="TIME"/>
+        <result column="total_slots" property="totalSlots" jdbcType="INTEGER"/>
+        <result column="available_slots" property="availableSlots" jdbcType="INTEGER"/>
+        <result column="slot_duration" property="slotDuration" jdbcType="INTEGER"/>
+        <result column="status" property="status" jdbcType="INTEGER"/>
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP"/>
+        <result column="update_time" property="updateTime" jdbcType="TIMESTAMP"/>
+        <result column="doctor_name" property="doctorName" jdbcType="VARCHAR"/>
+        <result column="department_name" property="departmentName" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, doctor_id, schedule_date, time_period, start_time, end_time, total_slots, available_slots, slot_duration, status, create_time, update_time
+    </sql>
+
+    <select id="selectById" parameterType="long" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM doctor_schedule
+        WHERE id = #{id}
+    </select>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM doctor_schedule
+        ORDER BY id DESC
+    </select>
+
+    <select id="selectByPage" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM doctor_schedule
+        ORDER BY id DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <select id="countTotal" resultType="integer">
+        SELECT COUNT(*)
+        FROM doctor_schedule
+    </select>
+
+    <insert id="insert" parameterType="com.product.entity.DoctorSchedule">
+        INSERT INTO doctor_schedule
+        (id, doctor_id, schedule_date, time_period, start_time, end_time, total_slots, available_slots, slot_duration, status, create_time, update_time)
+        VALUES (#{id,jdbcType=BIGINT}, #{doctorId,jdbcType=BIGINT}, #{scheduleDate,jdbcType=DATE}, #{timePeriod,jdbcType=INTEGER}, #{startTime,jdbcType=TIME}, #{endTime,jdbcType=TIME}, #{totalSlots,jdbcType=INTEGER}, #{availableSlots,jdbcType=INTEGER}, #{slotDuration,jdbcType=INTEGER}, #{status,jdbcType=INTEGER}, #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP})
+    </insert>
+
+    <update id="update" parameterType="com.product.entity.DoctorSchedule">
+        UPDATE doctor_schedule
+        SET
+            doctor_id = #{doctorId,jdbcType=BIGINT},
+            schedule_date = #{scheduleDate,jdbcType=DATE},
+            time_period = #{timePeriod,jdbcType=INTEGER},
+            start_time = #{startTime,jdbcType=TIME},
+            end_time = #{endTime,jdbcType=TIME},
+            total_slots = #{totalSlots,jdbcType=INTEGER},
+            available_slots = #{availableSlots,jdbcType=INTEGER},
+            slot_duration = #{slotDuration,jdbcType=INTEGER},
+            status = #{status,jdbcType=INTEGER},
+            create_time = #{createTime,jdbcType=TIMESTAMP},
+            update_time = #{updateTime,jdbcType=TIMESTAMP}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="long">
+        DELETE FROM doctor_schedule
+        WHERE id = #{id}
+    </delete>
+
+    <!-- DoctorScheduleVO 相关查询 -->
+    <select id="selectDoctorScheduleVOByPage" resultMap="DoctorScheduleVOResultMap">
+        SELECT 
+            ds.id, ds.doctor_id, ds.schedule_date, ds.time_period, ds.start_time, ds.end_time, 
+            ds.total_slots, ds.available_slots, ds.slot_duration, ds.status, ds.create_time, ds.update_time,
+            d.name as doctor_name,
+            dept.name as department_name
+        FROM doctor_schedule ds
+        LEFT JOIN doctor d ON ds.doctor_id = d.id
+        LEFT JOIN department dept ON d.department_id = dept.id
+        <where>
+            <if test="doctorName != null and doctorName != ''">
+                AND d.name LIKE CONCAT('%', #{doctorName}, '%')
+            </if>
+            <if test="departmentName != null and departmentName != ''">
+                AND dept.name LIKE CONCAT('%', #{departmentName}, '%')
+            </if>
+            <if test="scheduleDate != null and scheduleDate != ''">
+                AND ds.schedule_date = #{scheduleDate}
+            </if>
+        </where>
+        ORDER BY ds.id DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <select id="countDoctorScheduleVOTotal" resultType="integer">
+        SELECT COUNT(*)
+        FROM doctor_schedule ds
+        LEFT JOIN doctor d ON ds.doctor_id = d.id
+        LEFT JOIN department dept ON d.department_id = dept.id
+        <where>
+            <if test="doctorName != null and doctorName != ''">
+                AND d.name LIKE CONCAT('%', #{doctorName}, '%')
+            </if>
+            <if test="departmentName != null and departmentName != ''">
+                AND dept.name LIKE CONCAT('%', #{departmentName}, '%')
+            </if>
+            <if test="scheduleDate != null and scheduleDate != ''">
+                AND ds.schedule_date = #{scheduleDate}
+            </if>
+        </where>
+    </select>
+
+    <select id="selectDoctorScheduleVOById" parameterType="long" resultMap="DoctorScheduleVOResultMap">
+        SELECT 
+            ds.id, ds.doctor_id, ds.schedule_date, ds.time_period, ds.start_time, ds.end_time, 
+            ds.total_slots, ds.available_slots, ds.slot_duration, ds.status, ds.create_time, ds.update_time,
+            d.name as doctor_name,
+            dept.name as department_name
+        FROM doctor_schedule ds
+        LEFT JOIN doctor d ON ds.doctor_id = d.id
+        LEFT JOIN department dept ON d.department_id = dept.id
+        WHERE ds.id = #{id}
+    </select>
+
+    <select id="selectAllDoctorScheduleVO" resultMap="DoctorScheduleVOResultMap">
+        SELECT 
+            ds.id, ds.doctor_id, ds.schedule_date, ds.time_period, ds.start_time, ds.end_time, 
+            ds.total_slots, ds.available_slots, ds.slot_duration, ds.status, ds.create_time, ds.update_time,
+            d.name as doctor_name,
+            dept.name as department_name
+        FROM doctor_schedule ds
+        LEFT JOIN doctor d ON ds.doctor_id = d.id
+        LEFT JOIN department dept ON d.department_id = dept.id
+        ORDER BY ds.id DESC
+    </select>
+
+    <select id="selectDoctorsByDepartmentId" parameterType="long" resultMap="DoctorScheduleVOResultMap">
+        SELECT 
+            d.id as doctor_id,
+            d.name as doctor_name,
+            dept.name as department_name
+        FROM doctor d
+        LEFT JOIN department dept ON d.department_id = dept.id
+        WHERE d.department_id = #{departmentId}
+        ORDER BY d.name
+    </select>
+
+    <!-- 根据医生ID分页查询排班VO -->
+    <select id="selectDoctorScheduleVOByDoctorId" resultMap="DoctorScheduleVOResultMap">
+        SELECT 
+            ds.id, ds.doctor_id, ds.schedule_date, ds.time_period, ds.start_time, ds.end_time, 
+            ds.total_slots, ds.available_slots, ds.slot_duration, ds.status, ds.create_time, ds.update_time,
+            d.name as doctor_name,
+            dept.name as department_name
+        FROM doctor_schedule ds
+        LEFT JOIN doctor d ON ds.doctor_id = d.id
+        LEFT JOIN department dept ON d.department_id = dept.id
+        WHERE ds.doctor_id = #{doctorId}
+        <if test="scheduleDate != null and scheduleDate != ''">
+            AND ds.schedule_date = #{scheduleDate}
+        </if>
+        ORDER BY ds.schedule_date DESC, ds.time_period
+        LIMIT #{offset}, #{size}
+    </select>
+
+    <!-- 根据医生ID统计排班总数 -->
+    <select id="countDoctorScheduleByDoctorId" resultType="java.lang.Integer">
+        SELECT COUNT(*)
+        FROM doctor_schedule ds
+        WHERE ds.doctor_id = #{doctorId}
+        <if test="scheduleDate != null and scheduleDate != ''">
+            AND ds.schedule_date = #{scheduleDate}
+        </if>
+    </select>
+
+    <!-- 根据医生ID和日期查询排班信息 -->
+    <select id="selectByDoctorAndDate" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List" />
+        FROM doctor_schedule
+        WHERE doctor_id = #{doctorId} AND schedule_date = #{scheduleDate}
+    </select>
+
+    <!-- 减少可用号源数 -->
+    <update id="decreaseAvailableSlots">
+        UPDATE doctor_schedule
+        SET available_slots = available_slots - 1
+        WHERE id = #{scheduleId} AND available_slots > 0
+    </update>
+
+    <!-- 增加可用号源数（取消预约时恢复） -->
+    <update id="increaseAvailableSlots">
+        UPDATE doctor_schedule
+        SET available_slots = available_slots + 1
+        WHERE id = #{scheduleId} AND available_slots <![CDATA[ < ]]> total_slots
+    </update>
+
+</mapper>

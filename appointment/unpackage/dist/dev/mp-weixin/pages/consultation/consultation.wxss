@@ -1,0 +1,329 @@
+
+.consultation-container.data-v-a569b470 {
+	height: 100vh;
+	display: flex;
+	flex-direction: column;
+	background: #f5f5f5;
+}
+
+/* 顶部导航 */
+.nav-header.data-v-a569b470 {
+	display: flex;
+	align-items: center;
+	height: 88rpx;
+	padding: 0 30rpx;
+	background: white;
+	border-bottom: 2rpx solid #f0f0f0;
+}
+.nav-back.data-v-a569b470 {
+	width: 60rpx;
+	height: 60rpx;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.back-icon.data-v-a569b470 {
+	font-size: 36rpx;
+	color: #333;
+}
+.nav-title.data-v-a569b470 {
+	flex: 1;
+	text-align: center;
+	font-size: 32rpx;
+	font-weight: bold;
+	color: #333;
+}
+.nav-placeholder.data-v-a569b470 {
+	width: 60rpx;
+}
+
+/* 帖子容器 */
+.post-container.data-v-a569b470 {
+	flex: 1;
+	padding: 30rpx;
+}
+
+/* 主贴样式 */
+.main-post.data-v-a569b470 {
+	background: white;
+	border-radius: 16rpx;
+	padding: 30rpx;
+	margin-bottom: 30rpx;
+	box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+.post-header.data-v-a569b470 {
+	display: flex;
+	align-items: center;
+	margin-bottom: 20rpx;
+}
+.user-avatar.data-v-a569b470 {
+	width: 80rpx;
+	height: 80rpx;
+	border-radius: 50%;
+	margin-right: 20rpx;
+}
+.post-user-info.data-v-a569b470 {
+	flex: 1;
+}
+.user-name.data-v-a569b470 {
+	font-size: 28rpx;
+	font-weight: bold;
+	color: #333;
+	display: block;
+	margin-bottom: 4rpx;
+}
+.user-meta.data-v-a569b470 {
+	font-size: 24rpx;
+	color: #666;
+	display: block;
+	margin-bottom: 4rpx;
+}
+.post-time.data-v-a569b470 {
+	font-size: 22rpx;
+	color: #999;
+}
+.post-content.data-v-a569b470 {
+	margin-bottom: 20rpx;
+}
+.post-title.data-v-a569b470 {
+	font-size: 32rpx;
+	font-weight: bold;
+	color: #333;
+	display: block;
+	margin-bottom: 16rpx;
+}
+.post-description.data-v-a569b470 {
+	font-size: 28rpx;
+	color: #666;
+	line-height: 1.6;
+	display: block;
+	margin-bottom: 20rpx;
+}
+
+/* 图片展示 */
+.image-gallery.data-v-a569b470 {
+	margin-top: 20rpx;
+}
+.image-grid.data-v-a569b470 {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 10rpx;
+}
+.post-image.data-v-a569b470, .reply-image.data-v-a569b470 {
+	width: 100%;
+	height: 200rpx;
+	border-radius: 8rpx;
+}
+.post-footer.data-v-a569b470 {
+	border-top: 2rpx solid #f0f0f0;
+	padding-top: 20rpx;
+}
+.post-meta.data-v-a569b470 {
+	display: flex;
+	justify-content: space-between;
+}
+.meta-item.data-v-a569b470 {
+	font-size: 24rpx;
+	color: #666;
+}
+
+/* 回复区域 */
+.replies-section.data-v-a569b470 {
+	background: white;
+	border-radius: 16rpx;
+	padding: 30rpx;
+	box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+.section-title.data-v-a569b470 {
+	display: flex;
+	align-items: center;
+	margin-bottom: 20rpx;
+	padding-bottom: 20rpx;
+	border-bottom: 2rpx solid #f0f0f0;
+}
+.title-text.data-v-a569b470 {
+	font-size: 28rpx;
+	font-weight: bold;
+	color: #333;
+}
+.reply-count.data-v-a569b470 {
+	font-size: 24rpx;
+	color: #666;
+	margin-left: 10rpx;
+}
+
+/* 回复项 */
+.reply-item.data-v-a569b470 {
+	padding: 20rpx 0;
+	border-bottom: 2rpx solid #f8f8f8;
+}
+.reply-item.data-v-a569b470:last-child {
+	border-bottom: none;
+}
+.reply-header.data-v-a569b470 {
+	display: flex;
+	align-items: center;
+	margin-bottom: 16rpx;
+}
+.reply-user-info.data-v-a569b470 {
+	flex: 1;
+}
+.user-info-top.data-v-a569b470 {
+	display: flex;
+	align-items: center;
+	margin-bottom: 8rpx;
+}
+.user-badge.data-v-a569b470 {
+	font-size: 20rpx;
+	color: #007AFF;
+	background: rgba(0, 122, 255, 0.1);
+	padding: 4rpx 12rpx;
+	border-radius: 12rpx;
+	margin-left: 10rpx;
+}
+.reply-time.data-v-a569b470 {
+	font-size: 22rpx;
+	color: #999;
+}
+.reply-text.data-v-a569b470 {
+	font-size: 28rpx;
+	color: #333;
+	line-height: 1.6;
+}
+.no-replies.data-v-a569b470 {
+	text-align: center;
+	padding: 60rpx 0;
+}
+.no-replies-text.data-v-a569b470 {
+	font-size: 28rpx;
+	color: #999;
+}
+
+/* 回复输入区域 */
+.reply-input-area.data-v-a569b470 {
+	background: white;
+	border-top: 2rpx solid #f0f0f0;
+	padding: 20rpx;
+}
+.input-container.data-v-a569b470 {
+	background: #f8f9fa;
+	border-radius: 16rpx;
+	padding: 20rpx;
+}
+.reply-textarea.data-v-a569b470 {
+	width: 100%;
+	min-height: 120rpx;
+	font-size: 28rpx;
+	line-height: 1.5;
+	background: transparent;
+	border: none;
+	outline: none;
+	resize: none;
+}
+.input-actions.data-v-a569b470 {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-top: 20rpx;
+}
+.image-upload-btn.data-v-a569b470 {
+	display: flex;
+	align-items: center;
+	gap: 10rpx;
+	padding: 12rpx 20rpx;
+	background: white;
+	border-radius: 20rpx;
+	border: 2rpx solid #e9ecef;
+	cursor: pointer;
+}
+.upload-icon.data-v-a569b470 {
+	font-size: 24rpx;
+}
+.upload-text.data-v-a569b470 {
+	font-size: 24rpx;
+	color: #666;
+}
+.send-reply-btn.data-v-a569b470 {
+	padding: 12rpx 30rpx;
+	background: #007AFF;
+	color: white;
+	border: none;
+	border-radius: 20rpx;
+	font-size: 26rpx;
+	font-weight: bold;
+}
+
+/* 已选择图片预览 */
+.selected-images-preview.data-v-a569b470 {
+	margin-top: 20rpx;
+}
+.preview-grid.data-v-a569b470 {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 10rpx;
+}
+.preview-item.data-v-a569b470 {
+	position: relative;
+}
+.preview-image.data-v-a569b470 {
+	width: 100%;
+	height: 120rpx;
+	border-radius: 8rpx;
+}
+.remove-btn.data-v-a569b470 {
+	position: absolute;
+	top: -10rpx;
+	right: -10rpx;
+	width: 40rpx;
+	height: 40rpx;
+	background: #ff4757;
+	color: white;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 24rpx;
+	cursor: pointer;
+}
+
+/* 患者操作区域 */
+.patient-actions.data-v-a569b470 {
+	background: white;
+	border-top: 2rpx solid #f0f0f0;
+	padding: 20rpx;
+}
+.action-info.data-v-a569b470 {
+	text-align: center;
+	margin-bottom: 20rpx;
+}
+.info-text.data-v-a569b470 {
+	font-size: 28rpx;
+	color: #333;
+	display: block;
+	margin-bottom: 8rpx;
+}
+.doctor-info.data-v-a569b470 {
+	font-size: 24rpx;
+	color: #666;
+}
+.action-buttons.data-v-a569b470 {
+	display: flex;
+	gap: 20rpx;
+}
+.action-btn.data-v-a569b470 {
+	flex: 1;
+	height: 80rpx;
+	border: none;
+	border-radius: 40rpx;
+	font-size: 28rpx;
+	font-weight: bold;
+}
+.end-btn.data-v-a569b470 {
+	background: #f8f9fa;
+	color: #666;
+	border: 2rpx solid #e9ecef;
+}
+.pay-btn.data-v-a569b470 {
+	background: #007AFF;
+	color: white;
+}

@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "药品查询",
+  "usingComponents": {
+    "navbar": "../../components/common/navbar"
+  }
+}

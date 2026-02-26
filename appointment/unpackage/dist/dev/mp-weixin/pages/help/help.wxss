@@ -1,0 +1,121 @@
+
+.help-container.data-v-5194e907 {
+	min-height: 100vh;
+	background: #f5f5f5;
+}
+.header.data-v-5194e907 {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	height: 88rpx;
+	padding: 0 30rpx;
+	background: white;
+	box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+}
+.nav-back.data-v-5194e907 {
+	width: 60rpx;
+	height: 60rpx;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.back-icon.data-v-5194e907 {
+	font-size: 36rpx;
+	color: #333;
+}
+.nav-title.data-v-5194e907 {
+	font-size: 36rpx;
+	font-weight: bold;
+	color: #333;
+}
+.nav-placeholder.data-v-5194e907 {
+	width: 60rpx;
+}
+.content.data-v-5194e907 {
+	padding: 20rpx;
+}
+.search-section.data-v-5194e907 {
+	margin-bottom: 30rpx;
+}
+.search-box.data-v-5194e907 {
+	display: flex;
+	align-items: center;
+	background: white;
+	border-radius: 50rpx;
+	padding: 20rpx 30rpx;
+}
+.search-icon.data-v-5194e907 {
+	margin-right: 20rpx;
+	font-size: 32rpx;
+}
+.search-input.data-v-5194e907 {
+	flex: 1;
+	font-size: 30rpx;
+}
+.help-categories.data-v-5194e907 {
+	margin-bottom: 40rpx;
+}
+.category-section.data-v-5194e907 {
+	margin-bottom: 30rpx;
+}
+.category-title.data-v-5194e907 {
+	font-size: 32rpx;
+	font-weight: bold;
+	color: #333;
+	margin-bottom: 20rpx;
+	padding-left: 20rpx;
+}
+.question-list.data-v-5194e907 {
+	background: white;
+	border-radius: 16rpx;
+	overflow: hidden;
+}
+.question-item.data-v-5194e907 {
+	display: flex;
+	align-items: center;
+	padding: 30rpx;
+	border-bottom: 1rpx solid #f5f5f5;
+}
+.question-item.data-v-5194e907:last-child {
+	border-bottom: none;
+}
+.question-text.data-v-5194e907 {
+	flex: 1;
+	font-size: 30rpx;
+	color: #333;
+}
+.question-arrow.data-v-5194e907 {
+	font-size: 28rpx;
+	color: #ccc;
+}
+.contact-section.data-v-5194e907 {
+	background: white;
+	border-radius: 16rpx;
+	padding: 30rpx;
+}
+.contact-title.data-v-5194e907 {
+	font-size: 32rpx;
+	font-weight: bold;
+	color: #333;
+	margin-bottom: 20rpx;
+}
+.contact-list.data-v-5194e907 {
+	display: flex;
+	flex-direction: column;
+	gap: 20rpx;
+}
+.contact-item.data-v-5194e907 {
+	display: flex;
+	align-items: center;
+	padding: 20rpx;
+	background: #f8f9fa;
+	border-radius: 12rpx;
+}
+.contact-icon.data-v-5194e907 {
+	margin-right: 20rpx;
+	font-size: 32rpx;
+}
+.contact-text.data-v-5194e907 {
+	font-size: 30rpx;
+	color: #333;
+}

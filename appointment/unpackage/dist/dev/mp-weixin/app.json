@@ -1,0 +1,74 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/login/login",
+    "pages/register/register",
+    "pages/profile/profile",
+    "pages/departments/departments",
+    "pages/doctors/doctors",
+    "pages/doctor-detail/doctor-detail",
+    "pages/appointment/appointment",
+    "pages/appointment-list/appointment-list",
+    "pages/appointment-detail/appointment-detail",
+    "pages/consultation/consultation",
+    "pages/consultation-list/consultation-list",
+    "pages/consultation-detail/consultation-detail",
+    "pages/consultation-input/consultation-input",
+    "pages/consultation-select/consultation-select",
+    "pages/edit-profile/edit-profile",
+    "pages/change-password/change-password",
+    "pages/settings/settings",
+    "pages/help/help",
+    "pages/about/about",
+    "pages/article-detail/article-detail",
+    "pages/pharmacy/pharmacy",
+    "pages/medicine/medicine",
+    "pages/medicine-detail/medicine-detail",
+    "pages/cart/cart",
+    "pages/order/order",
+    "pages/order-confirm/order-confirm",
+    "pages/order-list/order-list",
+    "pages/payment/payment",
+    "pages/payment-result/payment-result",
+    "pages/order-detail/order-detail"
+  ],
+  "window": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "医院预约系统",
+    "navigationBarBackgroundColor": "#007AFF",
+    "backgroundColor": "#F5F5F5"
+  },
+  "tabBar": {
+    "color": "#7A7E83",
+    "selectedColor": "#007AFF",
+    "borderStyle": "black",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "iconPath": "static/tabbar/home.png",
+        "selectedIconPath": "static/tabbar/home-active.png",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/consultation-select/consultation-select",
+        "iconPath": "static/tabbar/consultation.png",
+        "selectedIconPath": "static/tabbar/consultation-active.png",
+        "text": "问诊"
+      },
+      {
+        "pagePath": "pages/pharmacy/pharmacy",
+        "iconPath": "static/tabbar/medicine.png",
+        "selectedIconPath": "static/tabbar/medicine-active.png",
+        "text": "购药"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "iconPath": "static/tabbar/profile.png",
+        "selectedIconPath": "static/tabbar/profile-active.png",
+        "text": "我的"
+      }
+    ]
+  },
+  "usingComponents": {}
+}

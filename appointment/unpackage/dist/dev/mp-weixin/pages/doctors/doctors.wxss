@@ -1,0 +1,295 @@
+
+.doctors-container.data-v-f89de156 {
+	min-height: 100vh;
+	background: #f5f5f5;
+}
+
+/* 顶部导航 */
+.nav-header.data-v-f89de156 {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	height: 88rpx;
+	padding: 0 30rpx;
+	background: white;
+	box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+}
+.nav-back.data-v-f89de156 {
+	width: 60rpx;
+	height: 60rpx;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+}
+.back-icon.data-v-f89de156 {
+	font-size: 36rpx;
+	color: #333;
+}
+.nav-title.data-v-f89de156 {
+	font-size: 36rpx;
+	font-weight: bold;
+	color: #333;
+	max-width: 400rpx;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.nav-placeholder.data-v-f89de156 {
+	width: 60rpx;
+}
+
+/* 筛选区域 */
+.filter-section.data-v-f89de156 {
+	padding: 20rpx 0;
+	background: white;
+	border-bottom: 2rpx solid #f0f0f0;
+}
+.filter-scroll.data-v-f89de156 {
+	white-space: nowrap;
+}
+.filter-list.data-v-f89de156 {
+	display: flex;
+	padding: 0 30rpx;
+	gap: 20rpx;
+}
+.filter-item.data-v-f89de156 {
+	padding: 16rpx 32rpx;
+	border-radius: 40rpx;
+	background: #f8f9fa;
+	border: 2rpx solid transparent;
+	transition: all 0.3s ease;
+	cursor: pointer;
+	flex-shrink: 0;
+}
+.filter-item.active.data-v-f89de156 {
+	background: #667eea;
+	border-color: #667eea;
+}
+.filter-text.data-v-f89de156 {
+	font-size: 28rpx;
+	color: #666;
+	white-space: nowrap;
+}
+.filter-item.active .filter-text.data-v-f89de156 {
+	color: white;
+}
+
+/* 医生列表 */
+.doctors-section.data-v-f89de156 {
+	padding: 20rpx;
+}
+.doctors-list.data-v-f89de156 {
+	display: flex;
+	flex-direction: column;
+	gap: 20rpx;
+}
+.doctor-card.data-v-f89de156 {
+	background: white;
+	border-radius: 20rpx;
+	padding: 30rpx;
+	box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+	transition: all 0.3s ease;
+	cursor: pointer;
+}
+.doctor-card.data-v-f89de156:active {
+	transform: translateY(2rpx);
+	box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+}
+.doctor-avatar-section.data-v-f89de156 {
+	position: relative;
+	width: 120rpx;
+	float: left;
+	margin-right: 30rpx;
+}
+.doctor-avatar.data-v-f89de156 {
+	width: 120rpx;
+	height: 120rpx;
+	border-radius: 50%;
+	border: 4rpx solid #f0f0f0;
+}
+.online-status.data-v-f89de156 {
+	position: absolute;
+	bottom: 0;
+	right: 0;
+	width: 40rpx;
+	height: 24rpx;
+	border-radius: 12rpx;
+	background: #ccc;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.online-status.online.data-v-f89de156 {
+	background: #4caf50;
+}
+.status-text.data-v-f89de156 {
+	font-size: 18rpx;
+	color: white;
+	font-weight: bold;
+}
+.doctor-info.data-v-f89de156 {
+	overflow: hidden;
+}
+.doctor-header.data-v-f89de156 {
+	display: flex;
+	align-items: center;
+	margin-bottom: 16rpx;
+}
+.doctor-name.data-v-f89de156 {
+	font-size: 36rpx;
+	font-weight: bold;
+	color: #333;
+	margin-right: 20rpx;
+}
+.doctor-title-badge.data-v-f89de156 {
+	padding: 4rpx 12rpx;
+	background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+	border-radius: 12rpx;
+}
+.title-text.data-v-f89de156 {
+	font-size: 20rpx;
+	color: white;
+	font-weight: bold;
+}
+.doctor-details.data-v-f89de156 {
+	display: flex;
+	align-items: center;
+	margin-bottom: 16rpx;
+	gap: 20rpx;
+}
+.department-name.data-v-f89de156 {
+	font-size: 28rpx;
+	color: #666;
+}
+.experience.data-v-f89de156 {
+	font-size: 24rpx;
+	color: #999;
+}
+.doctor-specialty.data-v-f89de156 {
+	font-size: 26rpx;
+	color: #007AFF;
+	margin-bottom: 20rpx;
+	display: block;
+}
+.doctor-stats.data-v-f89de156 {
+	display: flex;
+	gap: 40rpx;
+	margin-bottom: 24rpx;
+}
+.stat-item.data-v-f89de156 {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+.stat-label.data-v-f89de156 {
+	font-size: 22rpx;
+	color: #999;
+	margin-bottom: 4rpx;
+}
+.stat-value.data-v-f89de156 {
+	font-size: 28rpx;
+	font-weight: bold;
+	color: #333;
+}
+.appointment-info.data-v-f89de156 {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-top: 20rpx;
+	padding-top: 20rpx;
+	border-top: 2rpx solid #f0f0f0;
+}
+.price-section.data-v-f89de156 {
+	display: flex;
+	align-items: baseline;
+	gap: 8rpx;
+}
+.price-label.data-v-f89de156 {
+	font-size: 24rpx;
+	color: #999;
+}
+.price-value.data-v-f89de156 {
+	font-size: 32rpx;
+	font-weight: bold;
+	color: #ff6b35;
+}
+.appointment-btn.data-v-f89de156 {
+	width: 160rpx;
+	height: 60rpx;
+	background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+	color: white;
+	border: none;
+	border-radius: 30rpx;
+	font-size: 24rpx;
+	font-weight: bold;
+	transition: all 0.3s ease;
+}
+.appointment-btn.disabled.data-v-f89de156 {
+	background: #ccc;
+	cursor: not-allowed;
+}
+
+/* 加载状态 */
+.loading-container.data-v-f89de156 {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding: 80rpx 0;
+}
+.loading-spinner.data-v-f89de156 {
+	width: 60rpx;
+	height: 60rpx;
+	border: 4rpx solid #f3f3f3;
+	border-top: 4rpx solid #667eea;
+	border-radius: 50%;
+	animation: spin-f89de156 1s linear infinite;
+	margin-bottom: 30rpx;
+}
+@keyframes spin-f89de156 {
+0% { transform: rotate(0deg);
+}
+100% { transform: rotate(360deg);
+}
+}
+.loading-text.data-v-f89de156 {
+	font-size: 28rpx;
+	color: #999;
+}
+
+/* 空状态 */
+.empty-state.data-v-f89de156 {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding: 100rpx 0;
+}
+.empty-icon.data-v-f89de156 {
+	font-size: 120rpx;
+	margin-bottom: 30rpx;
+	opacity: 0.5;
+}
+.empty-text.data-v-f89de156 {
+	font-size: 28rpx;
+	color: #999;
+	margin-bottom: 40rpx;
+}
+.retry-btn.data-v-f89de156 {
+	width: 200rpx;
+	height: 60rpx;
+	background: #667eea;
+	color: white;
+	border: none;
+	border-radius: 30rpx;
+	font-size: 24rpx;
+}
+
+/* 底部提示 */
+.bottom-tip.data-v-f89de156 {
+	padding: 30rpx;
+	text-align: center;
+}
+.tip-text.data-v-f89de156 {
+	font-size: 24rpx;
+	color: #999;
+}

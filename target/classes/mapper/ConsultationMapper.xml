@@ -1,0 +1,431 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.product.mapper.ConsultationMapper">
+
+    <resultMap id="BaseResultMap" type="com.product.entity.Consultation">
+        <id column="id" property="id" jdbcType="BIGINT"/>
+        <result column="consultation_no" property="consultationNo" jdbcType="VARCHAR"/>
+        <result column="user_id" property="userId" jdbcType="BIGINT"/>
+        <result column="doctor_id" property="doctorId" jdbcType="BIGINT"/>
+        <result column="patient_name" property="patientName" jdbcType="VARCHAR"/>
+        <result column="patient_age" property="patientAge" jdbcType="INTEGER"/>
+        <result column="patient_gender" property="patientGender" jdbcType="INTEGER"/>
+        <result column="title" property="title" jdbcType="VARCHAR"/>
+        <result column="description" property="description" jdbcType="VARCHAR"/>
+        <result column="images" property="images" jdbcType="VARCHAR"/>
+        <result column="reply_content" property="replyContent" jdbcType="VARCHAR"/>
+        <result column="consultation_fee" property="consultationFee" jdbcType="DOUBLE"/>
+        <result column="status" property="status" jdbcType="INTEGER"/>
+        <result column="reply_time" property="replyTime" jdbcType="TIMESTAMP"/>
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP"/>
+        <result column="update_time" property="updateTime" jdbcType="TIMESTAMP"/>
+        <result column="user_name" property="userName" jdbcType="VARCHAR"/>
+        <result column="doctor_name" property="doctorName" jdbcType="VARCHAR"/>
+        <result column="doctor_avatar" property="doctorAvatar" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <resultMap id="ConsultationVOResultMap" type="com.product.vo.ConsultationVO">
+        <id column="id" property="id" jdbcType="BIGINT"/>
+        <result column="consultation_no" property="consultationNo" jdbcType="VARCHAR"/>
+        <result column="user_id" property="userId" jdbcType="BIGINT"/>
+        <result column="doctor_id" property="doctorId" jdbcType="BIGINT"/>
+        <result column="patient_name" property="patientName" jdbcType="VARCHAR"/>
+        <result column="patient_age" property="patientAge" jdbcType="INTEGER"/>
+        <result column="patient_gender" property="patientGender" jdbcType="INTEGER"/>
+        <result column="title" property="title" jdbcType="VARCHAR"/>
+        <result column="description" property="description" jdbcType="VARCHAR"/>
+        <result column="images" property="images" jdbcType="VARCHAR"/>
+        <result column="reply_content" property="replyContent" jdbcType="VARCHAR"/>
+        <result column="consultation_fee" property="consultationFee" jdbcType="DOUBLE"/>
+        <result column="status" property="status" jdbcType="INTEGER"/>
+        <result column="reply_time" property="replyTime" jdbcType="TIMESTAMP"/>
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP"/>
+        <result column="update_time" property="updateTime" jdbcType="TIMESTAMP"/>
+        <result column="doctor_name" property="doctorName" jdbcType="VARCHAR"/>
+        <result column="doctor_avatar" property="doctorAvatar" jdbcType="VARCHAR"/>
+        <result column="doctor_title" property="doctorTitle" jdbcType="VARCHAR"/>
+        <result column="department_name" property="departmentName" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, consultation_no, user_id, doctor_id, patient_name, patient_age, patient_gender, title, description, images, consultation_fee, status, reply_time, create_time, update_time
+    </sql>
+
+    <select id="selectById" parameterType="long" resultMap="BaseResultMap">
+        SELECT 
+            c.id,
+            c.consultation_no,
+            c.user_id,
+            c.doctor_id,
+            c.patient_name,
+            c.patient_age,
+            c.patient_gender,
+            c.title,
+            c.description,
+            c.images,
+            c.consultation_fee,
+            c.status,
+            c.reply_time,
+            c.create_time,
+            c.update_time,
+            u.real_name as user_name,
+            d.name as doctor_name,
+            cr.content as reply_content
+        FROM consultation c
+        LEFT JOIN users u ON c.user_id = u.id
+        LEFT JOIN doctor d ON c.doctor_id = d.id
+        LEFT JOIN consultation_reply cr ON c.id = cr.consultation_id
+        WHERE c.id = #{id}
+    </select>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM consultation
+        ORDER BY id DESC
+    </select>
+
+    <select id="selectByPage" resultMap="BaseResultMap">
+        SELECT 
+            c.id,
+            c.consultation_no,
+            c.user_id,
+            c.doctor_id,
+            c.patient_name,
+            c.patient_age,
+            c.patient_gender,
+            c.title,
+            c.description,
+            c.images,
+            c.consultation_fee,
+            c.status,
+            c.reply_time,
+            c.create_time,
+            c.update_time,
+            u.real_name as user_name,
+            d.name as doctor_name,
+            d.avatar as doctor_avatar,
+            cr.content as reply_content
+        FROM consultation c
+        LEFT JOIN users u ON c.user_id = u.id
+        LEFT JOIN doctor d ON c.doctor_id = d.id
+        LEFT JOIN consultation_reply cr ON c.id = cr.consultation_id
+        ORDER BY c.id DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <select id="countTotal" resultType="integer">
+        SELECT COUNT(*)
+        FROM consultation
+    </select>
+
+    <insert id="insert" parameterType="com.product.entity.Consultation" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO consultation
+        (consultation_no, user_id, doctor_id, patient_name, patient_age, patient_gender, title, description, images, consultation_fee, status, reply_time, create_time, update_time)
+        VALUES (#{consultationNo,jdbcType=VARCHAR}, #{userId,jdbcType=BIGINT}, #{doctorId,jdbcType=BIGINT}, #{patientName,jdbcType=VARCHAR}, #{patientAge,jdbcType=INTEGER}, #{patientGender,jdbcType=INTEGER}, #{title,jdbcType=VARCHAR}, #{description,jdbcType=VARCHAR}, #{images,jdbcType=VARCHAR}, #{consultationFee,jdbcType=DOUBLE}, #{status,jdbcType=INTEGER}, #{replyTime,jdbcType=TIMESTAMP}, #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP})
+    </insert>
+
+    <update id="update" parameterType="com.product.entity.Consultation">
+        UPDATE consultation
+        SET
+            consultation_no = #{consultationNo,jdbcType=VARCHAR},
+            user_id = #{userId,jdbcType=BIGINT},
+            doctor_id = #{doctorId,jdbcType=BIGINT},
+            patient_name = #{patientName,jdbcType=VARCHAR},
+            patient_age = #{patientAge,jdbcType=INTEGER},
+            patient_gender = #{patientGender,jdbcType=INTEGER},
+            title = #{title,jdbcType=VARCHAR},
+            description = #{description,jdbcType=VARCHAR},
+            images = #{images,jdbcType=VARCHAR},
+            consultation_fee = #{consultationFee,jdbcType=DOUBLE},
+            status = #{status,jdbcType=INTEGER},
+            reply_time = #{replyTime,jdbcType=TIMESTAMP},
+            create_time = #{createTime,jdbcType=TIMESTAMP},
+            update_time = #{updateTime,jdbcType=TIMESTAMP}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="long">
+        DELETE FROM consultation
+        WHERE id = #{id}
+    </delete>
+
+    <select id="selectByPageWithSearch" resultMap="BaseResultMap">
+        SELECT 
+            c.id,
+            c.consultation_no,
+            c.user_id,
+            c.doctor_id,
+            c.patient_name,
+            c.patient_age,
+            c.patient_gender,
+            c.title,
+            c.description,
+            c.images,
+            c.consultation_fee,
+            c.status,
+            c.reply_time,
+            c.create_time,
+            c.update_time,
+            u.real_name as user_name,
+            d.name as doctor_name,
+            cr.content as reply_content
+        FROM consultation c
+        LEFT JOIN users u ON c.user_id = u.id
+        LEFT JOIN doctor d ON c.doctor_id = d.id
+        LEFT JOIN consultation_reply cr ON c.id = cr.consultation_id
+        <where>
+            <if test="patientName != null and patientName != ''">
+                AND c.patient_name LIKE CONCAT('%', #{patientName}, '%')
+            </if>
+            <if test="title != null and title != ''">
+                AND c.title LIKE CONCAT('%', #{title}, '%')
+            </if>
+            <if test="description != null and description != ''">
+                AND c.description LIKE CONCAT('%', #{description}, '%')
+            </if>
+        </where>
+        ORDER BY c.id DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <select id="countTotalWithSearch" resultType="integer">
+        SELECT COUNT(*)
+        FROM consultation
+        <where>
+            <if test="patientName != null and patientName != ''">
+                AND patient_name LIKE CONCAT('%', #{patientName}, '%')
+            </if>
+            <if test="title != null and title != ''">
+                AND title LIKE CONCAT('%', #{title}, '%')
+            </if>
+            <if test="description != null and description != ''">
+                AND description LIKE CONCAT('%', #{description}, '%')
+            </if>
+        </where>
+    </select>
+
+    <!-- 新增的ConsultationVO查询方法 -->
+    <select id="selectConsultationVOByPage" resultMap="ConsultationVOResultMap">
+        SELECT 
+            c.id,
+            c.consultation_no,
+            c.user_id,
+            c.doctor_id,
+            c.patient_name,
+            c.patient_age,
+            c.patient_gender,
+            c.title,
+            c.description,
+            c.images,
+            c.consultation_fee,
+            c.status,
+            c.reply_time,
+            c.create_time,
+            c.update_time,
+            d.name as doctor_name,
+            d.avatar as doctor_avatar,
+            d.title as doctor_title,
+            dept.name as department_name,
+            cr.content as reply_content
+        FROM consultation c
+        LEFT JOIN doctor d ON c.doctor_id = d.id
+        LEFT JOIN department dept ON d.department_id = dept.id
+        LEFT JOIN consultation_reply cr ON c.id = cr.consultation_id
+        <where>
+            <if test="consultationNo != null and consultationNo != ''">
+                AND c.consultation_no LIKE CONCAT('%', #{consultationNo}, '%')
+            </if>
+            <if test="patientName != null and patientName != ''">
+                AND c.patient_name LIKE CONCAT('%', #{patientName}, '%')
+            </if>
+        </where>
+        ORDER BY c.id DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <select id="countConsultationVOTotal" resultType="integer">
+        SELECT COUNT(*)
+        FROM consultation c
+        <where>
+            <if test="consultationNo != null and consultationNo != ''">
+                AND c.consultation_no LIKE CONCAT('%', #{consultationNo}, '%')
+            </if>
+            <if test="patientName != null and patientName != ''">
+                AND c.patient_name LIKE CONCAT('%', #{patientName}, '%')
+            </if>
+        </where>
+    </select>
+
+    <select id="selectConsultationVOById" parameterType="long" resultMap="ConsultationVOResultMap">
+        SELECT 
+            c.id,
+            c.consultation_no,
+            c.user_id,
+            c.doctor_id,
+            c.patient_name,
+            c.patient_age,
+            c.patient_gender,
+            c.title,
+            c.description,
+            c.images,
+            c.consultation_fee,
+            c.status,
+            c.reply_time,
+            c.create_time,
+            c.update_time,
+            d.name as doctor_name,
+            d.avatar as doctor_avatar,
+            d.title as doctor_title,
+            dept.name as department_name,
+            cr.content as reply_content
+        FROM consultation c
+        LEFT JOIN doctor d ON c.doctor_id = d.id
+        LEFT JOIN department dept ON d.department_id = dept.id
+        LEFT JOIN consultation_reply cr ON c.id = cr.consultation_id
+        WHERE c.id = #{id}
+    </select>
+
+    <select id="selectAllConsultationVO" resultMap="ConsultationVOResultMap">
+        SELECT 
+            c.id,
+            c.consultation_no,
+            c.user_id,
+            c.doctor_id,
+            c.patient_name,
+            c.patient_age,
+            c.patient_gender,
+            c.title,
+            c.description,
+            c.images,
+            c.consultation_fee,
+            c.status,
+            c.reply_time,
+            c.create_time,
+            c.update_time,
+            d.name as doctor_name,
+            d.avatar as doctor_avatar,
+            d.title as doctor_title,
+            dept.name as department_name,
+            cr.content as reply_content
+        FROM consultation c
+        LEFT JOIN doctor d ON c.doctor_id = d.id
+        LEFT JOIN department dept ON d.department_id = dept.id
+        LEFT JOIN consultation_reply cr ON c.id = cr.consultation_id
+        ORDER BY c.id DESC
+    </select>
+
+    <!-- 根据医生ID分页查询问诊VO -->
+    <select id="selectConsultationVOByDoctorId" resultMap="ConsultationVOResultMap">
+        SELECT 
+            c.id,
+            c.consultation_no,
+            c.user_id,
+            c.doctor_id,
+            c.patient_name,
+            c.patient_age,
+            c.patient_gender,
+            c.title,
+            c.description,
+            c.images,
+            c.consultation_fee,
+            c.status,
+            c.reply_time,
+            c.create_time,
+            c.update_time,
+            d.name as doctor_name,
+            d.avatar as doctor_avatar,
+            d.title as doctor_title,
+            dept.name as department_name,
+            cr.content as reply_content
+        FROM consultation c
+        LEFT JOIN doctor d ON c.doctor_id = d.id
+            LEFT JOIN department dept ON d.department_id = dept.id
+        LEFT JOIN consultation_reply cr ON c.id = cr.consultation_id
+        WHERE c.doctor_id = #{doctorId}
+        <if test="consultationNo != null and consultationNo != ''">
+            AND c.consultation_no LIKE CONCAT('%', #{consultationNo}, '%')
+        </if>
+        <if test="patientName != null and patientName != ''">
+            AND c.patient_name LIKE CONCAT('%', #{patientName}, '%')
+        </if>
+        <if test="status != null">
+            AND c.status = #{status}
+        </if>
+        ORDER BY c.id DESC
+        LIMIT #{offset}, #{size}
+    </select>
+
+    <!-- 根据医生ID统计问诊总数 -->
+    <select id="countConsultationByDoctorId" resultType="java.lang.Integer">
+        SELECT COUNT(*)
+        FROM consultation c
+        WHERE c.doctor_id = #{doctorId}
+        <if test="consultationNo != null and consultationNo != ''">
+            AND c.consultation_no LIKE CONCAT('%', #{consultationNo}, '%')
+        </if>
+        <if test="patientName != null and patientName != ''">
+            AND c.patient_name LIKE CONCAT('%', #{patientName}, '%')
+        </if>
+        <if test="status != null">
+            AND c.status = #{status}
+        </if>
+    </select>
+
+    <!-- 根据用户ID分页查询问诊VO -->
+    <select id="selectConsultationVOByUserId" resultMap="ConsultationVOResultMap">
+        SELECT 
+            c.id,
+            c.consultation_no,
+            c.user_id,
+            c.doctor_id,
+            c.patient_name,
+            c.patient_age,
+            c.patient_gender,
+            c.title,
+            c.description,
+            c.images,
+            c.consultation_fee,
+            c.status,
+            c.reply_time,
+            c.create_time,
+            c.update_time,
+            d.name as doctor_name,
+            d.avatar as doctor_avatar,
+            d.title as doctor_title,
+            dept.name as department_name,
+            cr.content as reply_content
+        FROM consultation c
+            LEFT JOIN doctor d ON c.doctor_id = d.id
+        LEFT JOIN department dept ON d.department_id = dept.id
+        LEFT JOIN consultation_reply cr ON c.id = cr.consultation_id
+        WHERE c.user_id = #{userId}
+        <if test="consultationNo != null and consultationNo != ''">
+            AND c.consultation_no LIKE CONCAT('%', #{consultationNo}, '%')
+        </if>
+        <if test="patientName != null and patientName != ''">
+            AND c.patient_name LIKE CONCAT('%', #{patientName}, '%')
+        </if>
+        <if test="status != null">
+            AND c.status = #{status}
+        </if>
+        ORDER BY c.id DESC
+        LIMIT #{offset}, #{size}
+    </select>
+
+    <!-- 根据用户ID统计问诊总数 -->
+    <select id="countConsultationByUserId" resultType="java.lang.Integer">
+        SELECT COUNT(*)
+        FROM consultation c
+        WHERE c.user_id = #{userId}
+        <if test="consultationNo != null and consultationNo != ''">
+            AND c.consultation_no LIKE CONCAT('%', #{consultationNo}, '%')
+        </if>
+        <if test="patientName != null and patientName != ''">
+            AND c.patient_name LIKE CONCAT('%', #{patientName}, '%')
+        </if>
+        <if test="status != null">
+            AND c.status = #{status}
+        </if>
+    </select>
+
+</mapper>

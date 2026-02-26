@@ -1,0 +1,281 @@
+
+.order-container.data-v-93207a4f {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+}
+.content.data-v-93207a4f {
+  padding: 20rpx;
+}
+.filter-tabs.data-v-93207a4f {
+  display: flex;
+  background: white;
+  border-radius: 16rpx;
+  padding: 10rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.1);
+}
+.tab-item.data-v-93207a4f {
+  flex: 1;
+  text-align: center;
+  padding: 20rpx 10rpx;
+  font-size: 28rpx;
+  color: #666;
+  border-radius: 12rpx;
+  transition: all 0.3s;
+}
+.tab-item.active.data-v-93207a4f {
+  background: #007aff;
+  color: white;
+  font-weight: bold;
+}
+.order-list.data-v-93207a4f {
+  space-y: 20rpx;
+}
+.order-item.data-v-93207a4f {
+  background: white;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.1);
+}
+.order-header.data-v-93207a4f {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+.order-info.data-v-93207a4f {
+  flex: 1;
+}
+.order-number.data-v-93207a4f {
+  font-size: 26rpx;
+  color: #333;
+  display: block;
+  margin-bottom: 8rpx;
+}
+.order-time.data-v-93207a4f {
+  font-size: 24rpx;
+  color: #999;
+  display: block;
+}
+.order-status.data-v-93207a4f {
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+  font-weight: bold;
+}
+.status-pending.data-v-93207a4f {
+  background: #fff3cd;
+  color: #856404;
+}
+.status-paid.data-v-93207a4f {
+  background: #cce5ff;
+  color: #0066cc;
+}
+.status-completed.data-v-93207a4f {
+  background: #d4edda;
+  color: #155724;
+}
+.status-cancelled.data-v-93207a4f {
+  background: #f8d7da;
+  color: #721c24;
+}
+.status-refunded.data-v-93207a4f {
+  background: #e2e3e5;
+  color: #383d41;
+}
+.order-type.data-v-93207a4f {
+  margin-bottom: 20rpx;
+}
+.type-badge.data-v-93207a4f {
+  padding: 6rpx 16rpx;
+  border-radius: 16rpx;
+  font-size: 22rpx;
+  font-weight: bold;
+}
+.type-appointment.data-v-93207a4f {
+  background: #e3f2fd;
+  color: #1976d2;
+}
+.type-consultation.data-v-93207a4f {
+  background: #f3e5f5;
+  color: #7b1fa2;
+}
+.type-medicine.data-v-93207a4f {
+  background: #e8f5e8;
+  color: #388e3c;
+}
+.order-content.data-v-93207a4f {
+  margin-bottom: 25rpx;
+}
+.doctor-section.data-v-93207a4f {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+.doctor-avatar.data-v-93207a4f {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 40rpx;
+  margin-right: 20rpx;
+}
+.doctor-info.data-v-93207a4f {
+  flex: 1;
+}
+.doctor-name.data-v-93207a4f {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin-bottom: 5rpx;
+}
+.doctor-title.data-v-93207a4f {
+  font-size: 24rpx;
+  color: #666;
+  display: block;
+  margin-bottom: 3rpx;
+}
+.department.data-v-93207a4f {
+  font-size: 22rpx;
+  color: #999;
+  display: block;
+}
+.appointment-info.data-v-93207a4f,
+.consultation-info.data-v-93207a4f {
+  padding-left: 100rpx;
+}
+.info-item.data-v-93207a4f {
+  font-size: 24rpx;
+  color: #666;
+  display: block;
+  margin-bottom: 8rpx;
+}
+.medicine-list.data-v-93207a4f {
+  space-y: 15rpx;
+}
+.medicine-item.data-v-93207a4f {
+  display: flex;
+  align-items: center;
+  padding: 15rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+.medicine-item.data-v-93207a4f:last-child {
+  border-bottom: none;
+}
+.medicine-image.data-v-93207a4f {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 8rpx;
+  margin-right: 15rpx;
+}
+.medicine-info.data-v-93207a4f {
+  flex: 1;
+}
+.medicine-name.data-v-93207a4f {
+  font-size: 26rpx;
+  color: #333;
+  display: block;
+  margin-bottom: 5rpx;
+}
+.medicine-spec.data-v-93207a4f {
+  font-size: 22rpx;
+  color: #666;
+  display: block;
+  margin-bottom: 3rpx;
+}
+.medicine-quantity.data-v-93207a4f {
+  font-size: 22rpx;
+  color: #999;
+  display: block;
+}
+.medicine-price.data-v-93207a4f {
+  font-size: 24rpx;
+  color: #ff6b35;
+  font-weight: bold;
+}
+.order-amount.data-v-93207a4f {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-bottom: 25rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+.amount-label.data-v-93207a4f {
+  font-size: 26rpx;
+  color: #666;
+}
+.amount-value.data-v-93207a4f {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #ff6b35;
+  margin-left: 10rpx;
+}
+.order-actions.data-v-93207a4f {
+  display: flex;
+  gap: 15rpx;
+  justify-content: flex-end;
+}
+.btn.data-v-93207a4f {
+  padding: 15rpx 25rpx;
+  border-radius: 25rpx;
+  font-size: 26rpx;
+  border: none;
+}
+.btn-detail.data-v-93207a4f {
+  background: #f8f9fa;
+  color: #666;
+  border: 1rpx solid #e0e0e0;
+}
+.btn-cancel.data-v-93207a4f {
+  background: #f8f9fa;
+  color: #666;
+  border: 1rpx solid #e0e0e0;
+}
+.btn-pay.data-v-93207a4f {
+  background: #ff6b35;
+  color: white;
+}
+.btn-contact.data-v-93207a4f {
+  background: #007aff;
+  color: white;
+}
+.btn-evaluate.data-v-93207a4f {
+  background: #28a745;
+  color: white;
+}
+.btn-delete.data-v-93207a4f {
+  background: #dc3545;
+  color: white;
+}
+.btn-primary.data-v-93207a4f {
+  background: linear-gradient(135deg, #007aff, #0056cc);
+  color: white;
+  padding: 25rpx 50rpx;
+  font-size: 28rpx;
+}
+.empty-state.data-v-93207a4f {
+  text-align: center;
+  padding: 100rpx 50rpx;
+}
+.empty-icon.data-v-93207a4f {
+  width: 200rpx;
+  height: 200rpx;
+  margin-bottom: 30rpx;
+}
+.empty-text.data-v-93207a4f {
+  font-size: 28rpx;
+  color: #999;
+  display: block;
+  margin-bottom: 50rpx;
+}
+.load-more.data-v-93207a4f {
+  text-align: center;
+  padding: 30rpx;
+}
+.load-text.data-v-93207a4f {
+  font-size: 26rpx;
+  color: #999;
+}

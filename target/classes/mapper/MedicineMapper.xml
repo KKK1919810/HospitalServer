@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.product.mapper.MedicineMapper">
+
+    <resultMap id="BaseResultMap" type="com.product.entity.Medicine">
+        <id column="id" property="id" jdbcType="BIGINT"/>
+        <result column="name" property="name" jdbcType="VARCHAR"/>
+        <result column="code" property="code" jdbcType="VARCHAR"/>
+        <result column="category_id" property="categoryId" jdbcType="BIGINT"/>
+        <result column="specification" property="specification" jdbcType="VARCHAR"/>
+        <result column="unit" property="unit" jdbcType="VARCHAR"/>
+        <result column="manufacturer" property="manufacturer" jdbcType="VARCHAR"/>
+        <result column="price" property="price" jdbcType="DOUBLE"/>
+        <result column="stock" property="stock" jdbcType="INTEGER"/>
+        <result column="description" property="description" jdbcType="VARCHAR"/>
+        <result column="usage" property="usage" jdbcType="VARCHAR"/>
+        <result column="contraindication" property="contraindication" jdbcType="VARCHAR"/>
+        <result column="side_effects" property="sideEffects" jdbcType="VARCHAR"/>
+        <result column="images" property="images" jdbcType="VARCHAR"/>
+        <result column="is_prescription" property="isPrescription" jdbcType="INTEGER"/>
+        <result column="status" property="status" jdbcType="INTEGER"/>
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP"/>
+        <result column="update_time" property="updateTime" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, name, code, category_id, specification, unit, manufacturer, price, stock, description, `usage`, contraindication, side_effects, images, is_prescription, status, create_time, update_time
+    </sql>
+
+    <select id="selectById" parameterType="long" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM medicine
+        WHERE id = #{id}
+    </select>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM medicine
+        ORDER BY id DESC
+    </select>
+
+    <select id="selectByPage" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM medicine
+        ORDER BY id DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <select id="countTotal" resultType="integer">
+        SELECT COUNT(*)
+        FROM medicine
+    </select>
+
+    <insert id="insert" parameterType="com.product.entity.Medicine">
+        INSERT INTO medicine
+        (id, name, code, category_id, specification, unit, manufacturer, price, stock, description, `usage`, contraindication, side_effects, images, is_prescription, status, create_time, update_time)
+        VALUES (#{id,jdbcType=BIGINT}, #{name,jdbcType=VARCHAR}, #{code,jdbcType=VARCHAR}, #{categoryId,jdbcType=BIGINT}, #{specification,jdbcType=VARCHAR}, #{unit,jdbcType=VARCHAR}, #{manufacturer,jdbcType=VARCHAR}, #{price,jdbcType=DOUBLE}, #{stock,jdbcType=INTEGER}, #{description,jdbcType=VARCHAR}, #{usage,jdbcType=VARCHAR}, #{contraindication,jdbcType=VARCHAR}, #{sideEffects,jdbcType=VARCHAR}, #{images,jdbcType=VARCHAR}, #{isPrescription,jdbcType=INTEGER}, #{status,jdbcType=INTEGER}, #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP})
+    </insert>
+
+    <update id="update" parameterType="com.product.entity.Medicine">
+        UPDATE medicine
+        SET
+            name = #{name,jdbcType=VARCHAR},
+            code = #{code,jdbcType=VARCHAR},
+            category_id = #{categoryId,jdbcType=BIGINT},
+            specification = #{specification,jdbcType=VARCHAR},
+            unit = #{unit,jdbcType=VARCHAR},
+            manufacturer = #{manufacturer,jdbcType=VARCHAR},
+            price = #{price,jdbcType=DOUBLE},
+            stock = #{stock,jdbcType=INTEGER},
+            description = #{description,jdbcType=VARCHAR},
+            `usage` = #{usage,jdbcType=VARCHAR},
+            contraindication = #{contraindication,jdbcType=VARCHAR},
+            side_effects = #{sideEffects,jdbcType=VARCHAR},
+            images = #{images,jdbcType=VARCHAR},
+            is_prescription = #{isPrescription,jdbcType=INTEGER},
+            status = #{status,jdbcType=INTEGER},
+            create_time = #{createTime,jdbcType=TIMESTAMP},
+            update_time = #{updateTime,jdbcType=TIMESTAMP}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="long">
+        DELETE FROM medicine
+        WHERE id = #{id}
+    </delete>
+
+    <select id="selectByPageWithSearch" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM medicine
+        <where>
+            <if test="name != null and name != ''">
+                AND name LIKE CONCAT('%', #{name}, '%')
+            </if>
+            <if test="description != null and description != ''">
+                AND description LIKE CONCAT('%', #{description}, '%')
+            </if>
+        </where>
+        ORDER BY id DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <select id="countTotalWithSearch" resultType="integer">
+        SELECT COUNT(*)
+        FROM medicine
+        <where>
+            <if test="name != null and name != ''">
+                AND name LIKE CONCAT('%', #{name}, '%')
+            </if>
+            <if test="description != null and description != ''">
+                AND description LIKE CONCAT('%', #{description}, '%')
+            </if>
+        </where>
+    </select>
+
+    <!-- 药品VO查询结果映射 -->
+    <resultMap id="MedicineVOResultMap" type="com.product.vo.MedicineVO">
+        <id column="id" property="id" jdbcType="BIGINT"/>
+        <result column="name" property="name" jdbcType="VARCHAR"/>
+        <result column="code" property="code" jdbcType="VARCHAR"/>
+        <result column="category_id" property="categoryId" jdbcType="BIGINT"/>
+        <result column="category_name" property="categoryName" jdbcType="VARCHAR"/>
+        <result column="specification" property="specification" jdbcType="VARCHAR"/>
+        <result column="unit" property="unit" jdbcType="VARCHAR"/>
+        <result column="manufacturer" property="manufacturer" jdbcType="VARCHAR"/>
+        <result column="price" property="price" jdbcType="DOUBLE"/>
+        <result column="stock" property="stock" jdbcType="INTEGER"/>
+        <result column="description" property="description" jdbcType="VARCHAR"/>
+        <result column="usage" property="usage" jdbcType="VARCHAR"/>
+        <result column="contraindication" property="contraindication" jdbcType="VARCHAR"/>
+        <result column="side_effects" property="sideEffects" jdbcType="VARCHAR"/>
+        <result column="images" property="images" jdbcType="VARCHAR"/>
+        <result column="is_prescription" property="isPrescription" jdbcType="INTEGER"/>
+        <result column="status" property="status" jdbcType="INTEGER"/>
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP"/>
+        <result column="update_time" property="updateTime" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <!-- 分页查询药品VO（包含分类名称） -->
+    <select id="selectMedicineVOByPage" resultMap="MedicineVOResultMap">
+        SELECT m.id, m.name, m.code, m.category_id, mc.name as category_name, 
+               m.specification, m.unit, m.manufacturer, m.price, m.stock, 
+               m.description, m.usage, m.contraindication, m.side_effects, 
+               m.images, m.is_prescription, m.status, m.create_time, m.update_time
+        FROM medicine m
+        LEFT JOIN medicine_category mc ON m.category_id = mc.id
+        <where>
+            <if test="name != null and name != ''">
+                AND m.name LIKE CONCAT('%', #{name}, '%')
+            </if>
+            <if test="code != null and code != ''">
+                AND m.code LIKE CONCAT('%', #{code}, '%')
+            </if>
+            <if test="categoryId != null">
+                AND m.category_id = #{categoryId}
+            </if>
+        </where>
+        ORDER BY m.id DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <!-- 统计药品VO总数 -->
+    <select id="countMedicineVOTotal" resultType="integer">
+        SELECT COUNT(*)
+        FROM medicine m
+        LEFT JOIN medicine_category mc ON m.category_id = mc.id
+        <where>
+            <if test="name != null and name != ''">
+                AND m.name LIKE CONCAT('%', #{name}, '%')
+            </if>
+            <if test="code != null and code != ''">
+                AND m.code LIKE CONCAT('%', #{code}, '%')
+            </if>
+            <if test="categoryId != null">
+                AND m.category_id = #{categoryId}
+            </if>
+        </where>
+    </select>
+
+    <!-- 根据ID查询药品VO（包含分类名称） -->
+    <select id="selectMedicineVOById" resultMap="MedicineVOResultMap">
+        SELECT m.id, m.name, m.code, m.category_id, mc.name as category_name, 
+               m.specification, m.unit, m.manufacturer, m.price, m.stock, 
+               m.description, m.usage, m.contraindication, m.side_effects, 
+               m.images, m.is_prescription, m.status, m.create_time, m.update_time
+        FROM medicine m
+        LEFT JOIN medicine_category mc ON m.category_id = mc.id
+        WHERE m.id = #{id}
+    </select>
+
+    <!-- 查询所有药品VO（包含分类名称） -->
+    <select id="selectAllMedicineVO" resultMap="MedicineVOResultMap">
+        SELECT m.id, m.name, m.code, m.category_id, mc.name as category_name, 
+               m.specification, m.unit, m.manufacturer, m.price, m.stock, 
+               m.description, m.usage, m.contraindication, m.side_effects, 
+               m.images, m.is_prescription, m.status, m.create_time, m.update_time
+        FROM medicine m
+        LEFT JOIN medicine_category mc ON m.category_id = mc.id
+        ORDER BY m.id DESC
+    </select>
+
+</mapper>

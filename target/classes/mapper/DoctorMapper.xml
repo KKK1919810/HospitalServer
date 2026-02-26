@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.product.mapper.DoctorMapper">
+
+    <resultMap id="BaseResultMap" type="com.product.entity.Doctor">
+        <id column="id" property="id" jdbcType="BIGINT"/>
+        <result column="name" property="name" jdbcType="VARCHAR"/>
+        <result column="code" property="code" jdbcType="VARCHAR"/>
+        <result column="department_id" property="departmentId" jdbcType="BIGINT"/>
+        <result column="title" property="title" jdbcType="VARCHAR"/>
+        <result column="specialty" property="specialty" jdbcType="VARCHAR"/>
+        <result column="avatar" property="avatar" jdbcType="VARCHAR"/>
+        <result column="introduction" property="introduction" jdbcType="VARCHAR"/>
+        <result column="consultation_fee" property="consultationFee" jdbcType="DOUBLE"/>
+        <result column="registration_fee" property="registrationFee" jdbcType="DOUBLE"/>
+        <result column="status" property="status" jdbcType="INTEGER"/>
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP"/>
+        <result column="update_time" property="updateTime" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, name, code, department_id, title, specialty, avatar, introduction, consultation_fee, registration_fee, status, create_time, update_time
+    </sql>
+
+    <select id="selectById" parameterType="long" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM doctor
+        WHERE id = #{id}
+    </select>
+    
+    <select id="selectByUsername" parameterType="string" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM doctor
+        WHERE name = #{username}
+    </select>
+    
+    <select id="selectByCode" parameterType="string" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM doctor
+        WHERE code = #{code}
+    </select>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM doctor
+        ORDER BY id DESC
+    </select>
+
+    <select id="selectByPage" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM doctor
+        ORDER BY id DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <select id="countTotal" resultType="integer">
+        SELECT COUNT(*)
+        FROM doctor
+    </select>
+
+    <insert id="insert" parameterType="com.product.entity.Doctor">
+        INSERT INTO doctor
+        (id, name, code, department_id, title, specialty, avatar, introduction, consultation_fee, registration_fee, status, create_time, update_time)
+        VALUES (#{id,jdbcType=BIGINT}, #{name,jdbcType=VARCHAR}, #{code,jdbcType=VARCHAR}, #{departmentId,jdbcType=BIGINT}, #{title,jdbcType=VARCHAR}, #{specialty,jdbcType=VARCHAR}, #{avatar,jdbcType=VARCHAR}, #{introduction,jdbcType=VARCHAR}, #{consultationFee,jdbcType=DOUBLE}, #{registrationFee,jdbcType=DOUBLE}, #{status,jdbcType=INTEGER}, #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP})
+    </insert>
+
+    <update id="update" parameterType="com.product.entity.Doctor">
+        UPDATE doctor
+        SET
+            name = #{name,jdbcType=VARCHAR},
+            code = #{code,jdbcType=VARCHAR},
+            department_id = #{departmentId,jdbcType=BIGINT},
+            title = #{title,jdbcType=VARCHAR},
+            specialty = #{specialty,jdbcType=VARCHAR},
+            avatar = #{avatar,jdbcType=VARCHAR},
+            introduction = #{introduction,jdbcType=VARCHAR},
+            consultation_fee = #{consultationFee,jdbcType=DOUBLE},
+            registration_fee = #{registrationFee,jdbcType=DOUBLE},
+            status = #{status,jdbcType=INTEGER},
+            create_time = #{createTime,jdbcType=TIMESTAMP},
+            update_time = #{updateTime,jdbcType=TIMESTAMP}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="long">
+        DELETE FROM doctor
+        WHERE id = #{id}
+    </delete>
+
+    <select id="selectByPageWithSearch" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM doctor
+        <where>
+            <if test="name != null and name != ''">
+                AND name LIKE CONCAT('%', #{name}, '%')
+            </if>
+            <if test="title != null and title != ''">
+                AND title LIKE CONCAT('%', #{title}, '%')
+            </if>
+        </where>
+        ORDER BY id DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <select id="countTotalWithSearch" resultType="integer">
+        SELECT COUNT(*)
+        FROM doctor
+        <where>
+            <if test="name != null and name != ''">
+                AND name LIKE CONCAT('%', #{name}, '%')
+            </if>
+            <if test="title != null and title != ''">
+                AND title LIKE CONCAT('%', #{title}, '%')
+            </if>
+        </where>
+    </select>
+
+    <!-- DoctorVO结果映射 -->
+    <resultMap id="DoctorVOResultMap" type="com.product.vo.DoctorVO">
+        <id column="id" property="id" jdbcType="BIGINT"/>
+        <result column="name" property="name" jdbcType="VARCHAR"/>
+        <result column="code" property="code" jdbcType="VARCHAR"/>
+        <result column="department_id" property="departmentId" jdbcType="BIGINT"/>
+        <result column="department_name" property="departmentName" jdbcType="VARCHAR"/>
+        <result column="title" property="title" jdbcType="VARCHAR"/>
+        <result column="specialty" property="specialty" jdbcType="VARCHAR"/>
+        <result column="avatar" property="avatar" jdbcType="VARCHAR"/>
+        <result column="introduction" property="introduction" jdbcType="VARCHAR"/>
+        <result column="consultation_fee" property="consultationFee" jdbcType="DOUBLE"/>
+        <result column="registration_fee" property="registrationFee" jdbcType="DOUBLE"/>
+        <result column="status" property="status" jdbcType="INTEGER"/>
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP"/>
+        <result column="update_time" property="updateTime" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <!-- 分页查询医生VO（包含科室名称） -->
+    <select id="selectDoctorVOByPage" resultMap="DoctorVOResultMap">
+        SELECT 
+            d.id, d.name, d.code, d.department_id, dept.name as department_name,
+            d.title, d.specialty, d.avatar, d.introduction, d.consultation_fee, 
+            d.registration_fee, d.status, d.create_time, d.update_time
+        FROM doctor d
+        LEFT JOIN department dept ON d.department_id = dept.id
+        <where>
+            <if test="name != null and name != ''">
+                AND d.name LIKE CONCAT('%', #{name}, '%')
+            </if>
+            <if test="title != null and title != ''">
+                AND d.title LIKE CONCAT('%', #{title}, '%')
+            </if>
+        </where>
+        ORDER BY d.id DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <!-- 统计医生VO总数 -->
+    <select id="countDoctorVOTotal" resultType="integer">
+        SELECT COUNT(*)
+        FROM doctor d
+        LEFT JOIN department dept ON d.department_id = dept.id
+        <where>
+            <if test="name != null and name != ''">
+                AND d.name LIKE CONCAT('%', #{name}, '%')
+            </if>
+            <if test="title != null and title != ''">
+                AND d.title LIKE CONCAT('%', #{title}, '%')
+            </if>
+        </where>
+    </select>
+
+    <!-- 根据ID查询医生VO（包含科室名称） -->
+    <select id="selectDoctorVOById" resultMap="DoctorVOResultMap">
+        SELECT 
+            d.id, d.name, d.code, d.department_id, dept.name as department_name,
+            d.title, d.specialty, d.avatar, d.introduction, d.consultation_fee, 
+            d.registration_fee, d.status, d.create_time, d.update_time
+        FROM doctor d
+        LEFT JOIN department dept ON d.department_id = dept.id
+        WHERE d.id = #{id}
+    </select>
+
+    <!-- 查询所有医生VO（包含科室名称） -->
+    <select id="selectAllDoctorVO" resultMap="DoctorVOResultMap">
+        SELECT 
+            d.id, d.name, d.code, d.department_id, dept.name as department_name,
+            d.title, d.specialty, d.avatar, d.introduction, d.consultation_fee, 
+            d.registration_fee, d.status, d.create_time, d.update_time
+        FROM doctor d
+        LEFT JOIN department dept ON d.department_id = dept.id
+        ORDER BY d.id DESC
+    </select>
+
+    <!-- 根据科室ID分页查询医生VO（包含科室名称） -->
+    <select id="selectDoctorVOByDepartmentId" resultMap="DoctorVOResultMap">
+        SELECT 
+            d.id, d.name, d.code, d.department_id, dept.name as department_name,
+            d.title, d.specialty, d.avatar, d.introduction, d.consultation_fee, 
+            d.registration_fee, d.status, d.create_time, d.update_time
+        FROM doctor d
+        LEFT JOIN department dept ON d.department_id = dept.id
+        WHERE d.department_id = #{departmentId}
+        <if test="name != null and name != ''">
+            AND d.name LIKE CONCAT('%', #{name}, '%')
+        </if>
+        <if test="title != null and title != ''">
+            AND d.title LIKE CONCAT('%', #{title}, '%')
+        </if>
+        ORDER BY d.id DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <!-- 统计指定科室医生VO总数 -->
+    <select id="countDoctorVOByDepartmentId" resultType="integer">
+        SELECT COUNT(*)
+        FROM doctor d
+        LEFT JOIN department dept ON d.department_id = dept.id
+        WHERE d.department_id = #{departmentId}
+        <if test="name != null and name != ''">
+            AND d.name LIKE CONCAT('%', #{name}, '%')
+        </if>
+        <if test="title != null and title != ''">
+            AND d.title LIKE CONCAT('%', #{title}, '%')
+        </if>
+    </select>
+
+</mapper>

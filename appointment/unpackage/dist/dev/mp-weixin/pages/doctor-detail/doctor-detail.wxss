@@ -1,0 +1,335 @@
+
+.doctor-detail-container.data-v-5d935a6e {
+	min-height: 100vh;
+	background: #f5f5f5;
+	padding-bottom: 120rpx;
+}
+
+/* 顶部导航 */
+.nav-header.data-v-5d935a6e {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	height: 88rpx;
+	padding: 0 30rpx;
+	background: white;
+	box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+}
+.nav-back.data-v-5d935a6e {
+	width: 60rpx;
+	height: 60rpx;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+}
+.back-icon.data-v-5d935a6e {
+	font-size: 36rpx;
+	color: #333;
+}
+.nav-title.data-v-5d935a6e {
+	font-size: 36rpx;
+	font-weight: bold;
+	color: #333;
+}
+.nav-placeholder.data-v-5d935a6e {
+	width: 60rpx;
+}
+
+/* 医生信息区域 */
+.doctor-info-section.data-v-5d935a6e {
+	background: white;
+	margin: 20rpx;
+	border-radius: 20rpx;
+	padding: 40rpx;
+	box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+.doctor-header.data-v-5d935a6e {
+	display: flex;
+	align-items: flex-start;
+	margin-bottom: 40rpx;
+}
+.avatar-section.data-v-5d935a6e {
+	position: relative;
+	margin-right: 30rpx;
+}
+.doctor-avatar.data-v-5d935a6e {
+	width: 140rpx;
+	height: 140rpx;
+	border-radius: 50%;
+	border: 4rpx solid #f0f0f0;
+}
+.doctor-basic.data-v-5d935a6e {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	margin-right: 30rpx;
+}
+.name-title.data-v-5d935a6e {
+	display: flex;
+	align-items: center;
+	margin-bottom: 16rpx;
+}
+.doctor-name.data-v-5d935a6e {
+	font-size: 40rpx;
+	font-weight: bold;
+	color: #333;
+	margin-right: 20rpx;
+}
+.title-badge.data-v-5d935a6e {
+	padding: 6rpx 16rpx;
+	background: linear-gradient(135deg, #f0f4ff 0%, #e8f0fe 100%);
+	border: 2rpx solid #667eea;
+	border-radius: 16rpx;
+}
+.title-text.data-v-5d935a6e {
+	font-size: 22rpx;
+	color: #333;
+	font-weight: bold;
+}
+.department.data-v-5d935a6e {
+	font-size: 30rpx;
+	color: #666;
+	margin-bottom: 8rpx;
+}
+.experience.data-v-5d935a6e {
+	font-size: 26rpx;
+	color: #999;
+}
+
+/* 挂号费信息 */
+.fee-section.data-v-5d935a6e {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	min-width: 120rpx;
+	padding: 20rpx;
+	background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+	border-radius: 16rpx;
+}
+.fee-number.data-v-5d935a6e {
+	font-size: 32rpx;
+	font-weight: bold;
+	color: white;
+	margin-bottom: 8rpx;
+}
+.fee-label.data-v-5d935a6e {
+	font-size: 24rpx;
+	color: rgba(255, 255, 255, 0.8);
+}
+
+/* 专长区域 */
+.specialty-section.data-v-5d935a6e,
+.introduction-section.data-v-5d935a6e {
+	background: white;
+	margin: 20rpx;
+	border-radius: 20rpx;
+	padding: 30rpx;
+	box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+.section-title.data-v-5d935a6e {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 20rpx;
+}
+.title-text.data-v-5d935a6e {
+	font-size: 32rpx;
+	font-weight: bold;
+	color: #333;
+}
+.specialty-content.data-v-5d935a6e,
+.introduction-content.data-v-5d935a6e {
+	font-size: 28rpx;
+	color: #666;
+	line-height: 1.6;
+}
+
+/* 排班区域 */
+.schedule-section.data-v-5d935a6e {
+	background: white;
+	margin: 20rpx;
+	border-radius: 20rpx;
+	padding: 30rpx;
+	box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+.schedule-tip.data-v-5d935a6e {
+	font-size: 24rpx;
+	color: #999;
+}
+
+/* 日期选择 */
+.date-scroll.data-v-5d935a6e {
+	margin: 30rpx 0;
+	white-space: nowrap;
+}
+.date-list.data-v-5d935a6e {
+	display: flex;
+	gap: 20rpx;
+	padding: 0 10rpx;
+}
+.date-item.data-v-5d935a6e {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding: 20rpx;
+	border-radius: 16rpx;
+	background: #f8f9fa;
+	border: 2rpx solid transparent;
+	transition: all 0.3s ease;
+	cursor: pointer;
+	flex-shrink: 0;
+	min-width: 120rpx;
+}
+.date-item.active.data-v-5d935a6e {
+	background: #667eea;
+	border-color: #667eea;
+}
+.date-week.data-v-5d935a6e {
+	font-size: 22rpx;
+	color: #999;
+	margin-bottom: 8rpx;
+}
+.date-item.active .date-week.data-v-5d935a6e {
+	color: rgba(255, 255, 255, 0.8);
+}
+.date-day.data-v-5d935a6e {
+	font-size: 32rpx;
+	font-weight: bold;
+	color: #333;
+	margin-bottom: 4rpx;
+}
+.date-item.active .date-day.data-v-5d935a6e {
+	color: white;
+}
+.date-month.data-v-5d935a6e {
+	font-size: 20rpx;
+	color: #999;
+}
+.date-item.active .date-month.data-v-5d935a6e {
+	color: rgba(255, 255, 255, 0.8);
+}
+
+/* 时间段 */
+.time-slots.data-v-5d935a6e {
+	margin-top: 30rpx;
+}
+.time-period.data-v-5d935a6e {
+	margin-bottom: 40rpx;
+}
+.period-header.data-v-5d935a6e {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 20rpx;
+	padding-bottom: 16rpx;
+	border-bottom: 2rpx solid #f0f0f0;
+}
+.period-title.data-v-5d935a6e {
+	font-size: 30rpx;
+	font-weight: bold;
+	color: #333;
+}
+.period-time.data-v-5d935a6e {
+	font-size: 24rpx;
+	color: #999;
+}
+.slots-grid.data-v-5d935a6e {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 20rpx;
+}
+.slot-item.data-v-5d935a6e {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding: 20rpx;
+	border-radius: 12rpx;
+	background: #f8f9fa;
+	border: 2rpx solid transparent;
+	transition: all 0.3s ease;
+	cursor: pointer;
+}
+.slot-item.selected.data-v-5d935a6e {
+	background: #667eea;
+	border-color: #667eea;
+}
+.slot-item.disabled.data-v-5d935a6e {
+	background: #f0f0f0;
+	cursor: not-allowed;
+	opacity: 0.6;
+}
+.slot-time.data-v-5d935a6e {
+	font-size: 26rpx;
+	color: #333;
+	margin-bottom: 8rpx;
+	font-weight: bold;
+}
+.slot-item.selected .slot-time.data-v-5d935a6e {
+	color: white;
+}
+.slot-status.data-v-5d935a6e {
+	font-size: 20rpx;
+	color: #999;
+}
+.slot-item.selected .slot-status.data-v-5d935a6e {
+	color: rgba(255, 255, 255, 0.8);
+}
+.slot-item.disabled .slot-status.data-v-5d935a6e {
+	color: #ccc;
+}
+
+/* 无排班提示 */
+.no-schedule.data-v-5d935a6e {
+	text-align: center;
+	padding: 60rpx 0;
+}
+.no-schedule-text.data-v-5d935a6e {
+	font-size: 28rpx;
+	color: #999;
+}
+
+/* 底部操作 */
+.bottom-action.data-v-5d935a6e {
+	position: fixed;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	padding: 30rpx;
+	background: white;
+	box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.1);
+	display: flex;
+	gap: 20rpx;
+}
+.consultation-btn.data-v-5d935a6e {
+	flex: 1;
+	height: 80rpx;
+	background: linear-gradient(135deg, #52c41a 0%, #389e0d 100%);
+	color: white;
+	border: none;
+	border-radius: 40rpx;
+	font-size: 32rpx;
+	font-weight: bold;
+	transition: all 0.3s ease;
+}
+.consultation-btn.disabled.data-v-5d935a6e {
+	background: #ccc;
+	cursor: not-allowed;
+}
+.appointment-btn.data-v-5d935a6e {
+	flex: 1;
+	height: 80rpx;
+	background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+	color: white;
+	border: none;
+	border-radius: 40rpx;
+	font-size: 32rpx;
+	font-weight: bold;
+	transition: all 0.3s ease;
+}
+.appointment-btn.disabled.data-v-5d935a6e {
+	background: #ccc;
+	cursor: not-allowed;
+}

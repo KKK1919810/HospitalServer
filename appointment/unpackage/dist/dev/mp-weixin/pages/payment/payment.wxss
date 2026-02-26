@@ -1,0 +1,495 @@
+
+.payment-container.data-v-eade9ab2 {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  padding-bottom: 120rpx;
+}
+.header.data-v-eade9ab2 {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding-top: var(--status-bar-height);
+}
+.nav-bar.data-v-eade9ab2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 88rpx;
+  padding: 0 32rpx;
+}
+.nav-left.data-v-eade9ab2, .nav-right.data-v-eade9ab2 {
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nav-left .iconfont.data-v-eade9ab2 {
+  font-size: 36rpx;
+  color: #ffffff;
+}
+.nav-title.data-v-eade9ab2 {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #ffffff;
+}
+.loading-container.data-v-eade9ab2 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 400rpx;
+}
+.loading-spinner.data-v-eade9ab2 {
+  width: 60rpx;
+  height: 60rpx;
+  border: 4rpx solid #e0e0e0;
+  border-top: 4rpx solid #667eea;
+  border-radius: 50%;
+  animation: spin-eade9ab2 1s linear infinite;
+}
+.loading-text.data-v-eade9ab2 {
+  margin-top: 20rpx;
+  font-size: 28rpx;
+  color: #999999;
+}
+@keyframes spin-eade9ab2 {
+0% { transform: rotate(0deg);
+}
+100% { transform: rotate(360deg);
+}
+}
+.payment-content.data-v-eade9ab2 {
+  padding: 20rpx;
+}
+.section-title.data-v-eade9ab2 {
+  margin: 30rpx 0 20rpx;
+}
+.title-text.data-v-eade9ab2 {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333333;
+}
+.order-info.data-v-eade9ab2 {
+  margin-bottom: 20rpx;
+}
+.order-card.data-v-eade9ab2 {
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+.order-header.data-v-eade9ab2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+.order-no.data-v-eade9ab2 {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333333;
+}
+.order-time.data-v-eade9ab2 {
+  font-size: 24rpx;
+  color: #999999;
+}
+.order-type.data-v-eade9ab2 {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+.type-label.data-v-eade9ab2 {
+  font-size: 28rpx;
+  color: #666666;
+}
+.type-value.data-v-eade9ab2 {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #667eea;
+}
+.info-row.data-v-eade9ab2 {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10rpx;
+}
+.label.data-v-eade9ab2 {
+  width: 120rpx;
+  font-size: 28rpx;
+  color: #666666;
+}
+.value.data-v-eade9ab2 {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333333;
+}
+.medicine-item.data-v-eade9ab2 {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+.medicine-item.data-v-eade9ab2:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+.medicine-image.data-v-eade9ab2 {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 8rpx;
+  margin-right: 20rpx;
+}
+.medicine-details.data-v-eade9ab2 {
+  flex: 1;
+}
+.medicine-name.data-v-eade9ab2 {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333333;
+  display: block;
+  margin-bottom: 8rpx;
+}
+.medicine-spec.data-v-eade9ab2 {
+  font-size: 24rpx;
+  color: #999999;
+  display: block;
+  margin-bottom: 8rpx;
+}
+.quantity-price.data-v-eade9ab2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.quantity.data-v-eade9ab2 {
+  font-size: 24rpx;
+  color: #666666;
+}
+.price.data-v-eade9ab2 {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #ff6b6b;
+}
+.payment-methods.data-v-eade9ab2 {
+  margin-bottom: 20rpx;
+}
+.method-list.data-v-eade9ab2 {
+  background: #ffffff;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+.method-item.data-v-eade9ab2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+  transition: background-color 0.3s;
+}
+.method-item.data-v-eade9ab2:last-child {
+  border-bottom: none;
+}
+.method-item.active.data-v-eade9ab2 {
+  background-color: #f8f9ff;
+}
+.method-left.data-v-eade9ab2 {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+.method-icon.data-v-eade9ab2 {
+  width: 60rpx;
+  height: 60rpx;
+  margin-right: 20rpx;
+}
+.method-info.data-v-eade9ab2 {
+  flex: 1;
+}
+.method-name.data-v-eade9ab2 {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333333;
+  display: block;
+  margin-bottom: 8rpx;
+}
+.method-desc.data-v-eade9ab2 {
+  font-size: 24rpx;
+  color: #999999;
+}
+.method-right.data-v-eade9ab2 {
+  margin-left: 20rpx;
+}
+.radio.data-v-eade9ab2 {
+  width: 40rpx;
+  height: 40rpx;
+  border: 2rpx solid #ddd;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+}
+.radio.checked.data-v-eade9ab2 {
+  border-color: #667eea;
+  background-color: #667eea;
+}
+.radio .iconfont.data-v-eade9ab2 {
+  font-size: 24rpx;
+  color: #ffffff;
+}
+.coupon-section.data-v-eade9ab2 {
+  margin-bottom: 20rpx;
+}
+.coupon-item.data-v-eade9ab2 {
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+.coupon-left.data-v-eade9ab2 {
+  display: flex;
+  align-items: center;
+}
+.coupon-left .iconfont.data-v-eade9ab2 {
+  font-size: 36rpx;
+  color: #ff6b6b;
+  margin-right: 20rpx;
+}
+.coupon-text.data-v-eade9ab2 {
+  font-size: 30rpx;
+  color: #333333;
+}
+.coupon-right.data-v-eade9ab2 {
+  display: flex;
+  align-items: center;
+}
+.coupon-value.data-v-eade9ab2 {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #ff6b6b;
+  margin-right: 10rpx;
+}
+.coupon-placeholder.data-v-eade9ab2 {
+  font-size: 28rpx;
+  color: #999999;
+  margin-right: 10rpx;
+}
+.coupon-right .iconfont.data-v-eade9ab2 {
+  font-size: 24rpx;
+  color: #999999;
+}
+.cost-detail.data-v-eade9ab2 {
+  margin-bottom: 20rpx;
+}
+.cost-list.data-v-eade9ab2 {
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+.cost-item.data-v-eade9ab2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+.cost-item.data-v-eade9ab2:last-child {
+  margin-bottom: 0;
+}
+.cost-item.total.data-v-eade9ab2 {
+  padding-top: 20rpx;
+  border-top: 1rpx solid #f0f0f0;
+  margin-top: 10rpx;
+}
+.cost-label.data-v-eade9ab2 {
+  font-size: 28rpx;
+  color: #666666;
+}
+.cost-value.data-v-eade9ab2 {
+  font-size: 28rpx;
+  color: #333333;
+}
+.cost-item.discount .cost-value.data-v-eade9ab2 {
+  color: #ff6b6b;
+}
+.cost-item.total .cost-label.data-v-eade9ab2,
+.cost-item.total .cost-value.data-v-eade9ab2 {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333333;
+}
+.payment-footer.data-v-eade9ab2 {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  padding: 20rpx 30rpx;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 -2rpx 12rpx rgba(0, 0, 0, 0.1);
+  z-index: 100;
+}
+.payment-info.data-v-eade9ab2 {
+  flex: 1;
+}
+.payment-label.data-v-eade9ab2 {
+  font-size: 24rpx;
+  color: #666666;
+  display: block;
+  margin-bottom: 8rpx;
+}
+.payment-amount.data-v-eade9ab2 {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #ff6b6b;
+}
+.payment-btn.data-v-eade9ab2 {
+  width: 240rpx;
+  height: 80rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 30rpx;
+  transition: opacity 0.3s;
+}
+.payment-btn.disabled.data-v-eade9ab2 {
+  opacity: 0.5;
+}
+.btn-text.data-v-eade9ab2 {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #ffffff;
+}
+.password-modal.data-v-eade9ab2 {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: flex-end;
+  z-index: 1000;
+}
+.modal-content.data-v-eade9ab2 {
+  width: 100%;
+  background: #ffffff;
+  border-radius: 24rpx 24rpx 0 0;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.modal-header.data-v-eade9ab2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+.modal-title.data-v-eade9ab2 {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333333;
+}
+.modal-header .iconfont.data-v-eade9ab2 {
+  font-size: 36rpx;
+  color: #999999;
+}
+.modal-body.data-v-eade9ab2 {
+  padding: 40rpx 30rpx;
+  text-align: center;
+}
+.amount-text.data-v-eade9ab2 {
+  font-size: 28rpx;
+  color: #666666;
+  margin-bottom: 40rpx;
+}
+.password-input.data-v-eade9ab2 {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20rpx;
+}
+.password-dot.data-v-eade9ab2 {
+  width: 60rpx;
+  height: 60rpx;
+  border: 2rpx solid #ddd;
+  border-radius: 8rpx;
+  margin: 0 10rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.3s;
+}
+.password-dot.filled.data-v-eade9ab2 {
+  border-color: #667eea;
+}
+.dot.data-v-eade9ab2 {
+  font-size: 40rpx;
+  color: #333333;
+}
+.error-text.data-v-eade9ab2 {
+  font-size: 24rpx;
+  color: #ff6b6b;
+  margin-top: 20rpx;
+}
+.number-keyboard.data-v-eade9ab2 {
+  padding: 20rpx;
+}
+.keyboard-row.data-v-eade9ab2 {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+.keyboard-row.data-v-eade9ab2:last-child {
+  margin-bottom: 0;
+}
+.keyboard-key.data-v-eade9ab2 {
+  width: 200rpx;
+  height: 100rpx;
+  background: #f8f9fa;
+  border-radius: 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.3s;
+}
+.keyboard-key.data-v-eade9ab2:active {
+  background-color: #e9ecef;
+}
+.keyboard-key.delete.data-v-eade9ab2 {
+  background: #ffffff;
+  border: 1rpx solid #ddd;
+}
+.key-text.data-v-eade9ab2 {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333333;
+}
+.keyboard-key .iconfont.data-v-eade9ab2 {
+  font-size: 32rpx;
+  color: #666666;
+}
+
+/* 响应式适配 */
+@media screen and (max-width: 375px) {
+.nav-title.data-v-eade9ab2 {
+    font-size: 32rpx;
+}
+.title-text.data-v-eade9ab2 {
+    font-size: 30rpx;
+}
+.method-name.data-v-eade9ab2 {
+    font-size: 28rpx;
+}
+.payment-amount.data-v-eade9ab2 {
+    font-size: 32rpx;
+}
+}

@@ -1,0 +1,129 @@
+
+.navbar.data-v-c4248742 {
+  position: relative;
+  background: #ffffff;
+  z-index: 999;
+}
+.navbar-fixed.data-v-c4248742 {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+.navbar-transparent.data-v-c4248742 {
+  background: transparent !important;
+}
+.status-bar.data-v-c4248742 {
+  width: 100%;
+}
+.navbar-content.data-v-c4248742 {
+  display: flex;
+  align-items: center;
+  height: 88rpx;
+  padding: 0 32rpx;
+  position: relative;
+}
+.navbar-left.data-v-c4248742 {
+  display: flex;
+  align-items: center;
+  min-width: 120rpx;
+  z-index: 2;
+}
+.navbar-back.data-v-c4248742 {
+  display: flex;
+  align-items: center;
+  padding: 8rpx 0;
+}
+.back-text.data-v-c4248742 {
+  margin-left: 8rpx;
+  font-size: 32rpx;
+}
+.navbar-center.data-v-c4248742 {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  max-width: 60%;
+  z-index: 1;
+}
+.navbar-title.data-v-c4248742 {
+  font-size: 36rpx;
+  font-weight: 600;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.navbar-right.data-v-c4248742 {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 120rpx;
+  z-index: 2;
+}
+.navbar-text.data-v-c4248742 {
+  font-size: 32rpx;
+}
+.navbar-icon.data-v-c4248742 {
+  padding: 8rpx;
+}
+.navbar-search.data-v-c4248742 {
+  padding: 0 32rpx 24rpx;
+}
+.search-box.data-v-c4248742 {
+  display: flex;
+  align-items: center;
+  background: #f8f9fa;
+  border-radius: 48rpx;
+  padding: 16rpx 24rpx;
+  position: relative;
+}
+.search-input.data-v-c4248742 {
+  flex: 1;
+  margin-left: 16rpx;
+  font-size: 28rpx;
+  color: #333;
+}
+.search-input.data-v-c4248742::-webkit-input-placeholder {
+  color: #999;
+}
+.search-input.data-v-c4248742::placeholder {
+  color: #999;
+}
+.search-clear.data-v-c4248742 {
+  margin-left: 16rpx;
+  padding: 8rpx;
+}
+
+/* 动画效果 */
+.navbar.data-v-c4248742 {
+  transition: all 0.3s ease;
+}
+.navbar-back.data-v-c4248742,
+.navbar-icon.data-v-c4248742,
+.search-clear.data-v-c4248742 {
+  transition: opacity 0.2s ease;
+}
+.navbar-back.data-v-c4248742:active,
+.navbar-icon.data-v-c4248742:active,
+.search-clear.data-v-c4248742:active {
+  opacity: 0.6;
+}
+
+/* 响应式适配 */
+@media screen and (max-width: 375px) {
+.navbar-content.data-v-c4248742 {
+    padding: 0 24rpx;
+}
+.navbar-left.data-v-c4248742,
+  .navbar-right.data-v-c4248742 {
+    min-width: 100rpx;
+}
+.navbar-title.data-v-c4248742 {
+    font-size: 32rpx;
+}
+.back-text.data-v-c4248742,
+  .navbar-text.data-v-c4248742 {
+    font-size: 28rpx;
+}
+}

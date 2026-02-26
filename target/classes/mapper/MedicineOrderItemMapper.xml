@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.product.mapper.MedicineOrderItemMapper">
+
+    <resultMap id="BaseResultMap" type="com.product.entity.MedicineOrderItem">
+        <id column="id" property="id" jdbcType="BIGINT"/>
+        <result column="order_id" property="orderId" jdbcType="BIGINT"/>
+        <result column="medicine_id" property="medicineId" jdbcType="BIGINT"/>
+        <result column="medicine_name" property="medicineName" jdbcType="VARCHAR"/>
+        <result column="medicine_code" property="medicineCode" jdbcType="VARCHAR"/>
+        <result column="specification" property="specification" jdbcType="VARCHAR"/>
+        <result column="unit" property="unit" jdbcType="VARCHAR"/>
+        <result column="price" property="price" jdbcType="DECIMAL"/>
+        <result column="quantity" property="quantity" jdbcType="INTEGER"/>
+        <result column="total_price" property="totalPrice" jdbcType="DECIMAL"/>
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <!-- 订单项VO的ResultMap，包含药品图片信息 -->
+    <resultMap id="MedicineOrderItemVOResultMap" type="com.product.vo.MedicineOrderItemVO">
+        <id column="id" property="id" jdbcType="BIGINT"/>
+        <result column="order_id" property="orderId" jdbcType="BIGINT"/>
+        <result column="medicine_id" property="medicineId" jdbcType="BIGINT"/>
+        <result column="medicine_name" property="name" jdbcType="VARCHAR"/>
+        <result column="medicine_code" property="medicineCode" jdbcType="VARCHAR"/>
+        <result column="specification" property="specification" jdbcType="VARCHAR"/>
+        <result column="unit" property="unit" jdbcType="VARCHAR"/>
+        <result column="price" property="price" jdbcType="DECIMAL"/>
+        <result column="quantity" property="quantity" jdbcType="INTEGER"/>
+        <result column="total_price" property="totalPrice" jdbcType="DECIMAL"/>
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP"/>
+        <result column="images" property="image" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, order_id, medicine_id, medicine_name, medicine_code, specification, unit, price, quantity, total_price, create_time
+    </sql>
+
+    <select id="selectByOrderId" parameterType="long" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM medicine_order_item
+        WHERE order_id = #{orderId}
+        ORDER BY id ASC
+    </select>
+
+    <!-- 根据订单ID查询订单项VO（包含药品图片） -->
+    <select id="selectVOByOrderId" parameterType="long" resultMap="MedicineOrderItemVOResultMap">
+        SELECT moi.id, moi.order_id, moi.medicine_id, moi.medicine_name, moi.medicine_code, 
+               moi.specification, moi.unit, moi.price, moi.quantity, moi.total_price, 
+               moi.create_time, m.images
+        FROM medicine_order_item moi
+        LEFT JOIN medicine m ON moi.medicine_id = m.id
+        WHERE moi.order_id = #{orderId}
+        ORDER BY moi.id ASC
+    </select>
+
+    <select id="selectById" parameterType="long" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM medicine_order_item
+        WHERE id = #{id}
+    </select>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM medicine_order_item
+        ORDER BY id DESC
+    </select>
+
+    <insert id="insert" parameterType="com.product.entity.MedicineOrderItem">
+        INSERT INTO medicine_order_item
+        (order_id, medicine_id, medicine_name, medicine_code, specification, unit, price, quantity, total_price, create_time)
+        VALUES (#{orderId,jdbcType=BIGINT}, #{medicineId,jdbcType=BIGINT}, #{medicineName,jdbcType=VARCHAR}, 
+                #{medicineCode,jdbcType=VARCHAR}, #{specification,jdbcType=VARCHAR}, #{unit,jdbcType=VARCHAR}, 
+                #{price,jdbcType=DECIMAL}, #{quantity,jdbcType=INTEGER}, #{totalPrice,jdbcType=DECIMAL}, 
+                #{createTime,jdbcType=TIMESTAMP})
+    </insert>
+
+    <update id="update" parameterType="com.product.entity.MedicineOrderItem">
+        UPDATE medicine_order_item
+        SET order_id = #{orderId,jdbcType=BIGINT},
+            medicine_id = #{medicineId,jdbcType=BIGINT},
+            medicine_name = #{medicineName,jdbcType=VARCHAR},
+            medicine_code = #{medicineCode,jdbcType=VARCHAR},
+            specification = #{specification,jdbcType=VARCHAR},
+            unit = #{unit,jdbcType=VARCHAR},
+            price = #{price,jdbcType=DECIMAL},
+            quantity = #{quantity,jdbcType=INTEGER},
+            total_price = #{totalPrice,jdbcType=DECIMAL}
+        WHERE id = #{id,jdbcType=BIGINT}
+    </update>
+
+    <delete id="deleteById" parameterType="long">
+        DELETE FROM medicine_order_item WHERE id = #{id}
+    </delete>
+
+    <delete id="deleteByOrderId" parameterType="long">
+        DELETE FROM medicine_order_item WHERE order_id = #{orderId}
+    </delete>
+
+</mapper>

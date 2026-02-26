@@ -1,0 +1,217 @@
+
+.appointment-detail-container.data-v-722ac895 {
+	min-height: 100vh;
+	background: #f5f5f5;
+	padding-bottom: 120rpx;
+}
+
+/* 顶部导航 */
+.nav-header.data-v-722ac895 {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	height: 88rpx;
+	padding: 0 30rpx;
+	background: white;
+	box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+}
+.nav-back.data-v-722ac895 {
+	width: 60rpx;
+	height: 60rpx;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+}
+.back-icon.data-v-722ac895 {
+	font-size: 36rpx;
+	color: #333;
+}
+.nav-title.data-v-722ac895 {
+	font-size: 36rpx;
+	font-weight: bold;
+	color: #333;
+}
+.nav-placeholder.data-v-722ac895 {
+	width: 60rpx;
+}
+
+/* 状态卡片 */
+.status-card.data-v-722ac895 {
+	background: white;
+	margin: 20rpx;
+	border-radius: 20rpx;
+	padding: 40rpx;
+	box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+.status-header.data-v-722ac895 {
+	display: flex;
+	align-items: center;
+	margin-bottom: 20rpx;
+}
+.status-icon.data-v-722ac895 {
+	width: 80rpx;
+	height: 80rpx;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin-right: 30rpx;
+}
+.status-pending.data-v-722ac895 {
+	background: #fff3cd;
+}
+.status-confirmed.data-v-722ac895 {
+	background: #d1ecf1;
+}
+.status-completed.data-v-722ac895 {
+	background: #d4edda;
+}
+.status-cancelled.data-v-722ac895 {
+	background: #f8d7da;
+}
+.icon-text.data-v-722ac895 {
+	font-size: 36rpx;
+}
+.status-info.data-v-722ac895 {
+	flex: 1;
+}
+.status-text.data-v-722ac895 {
+	font-size: 36rpx;
+	font-weight: bold;
+	color: #333;
+	display: block;
+	margin-bottom: 8rpx;
+}
+.appointment-number.data-v-722ac895 {
+	font-size: 26rpx;
+	color: #666;
+}
+.status-description.data-v-722ac895 {
+	padding: 20rpx;
+	background: #f8f9fa;
+	border-radius: 12rpx;
+}
+.description-text.data-v-722ac895 {
+	font-size: 28rpx;
+	color: #666;
+	line-height: 1.5;
+}
+
+/* 信息区域 */
+.appointment-info-section.data-v-722ac895,
+.patient-info-section.data-v-722ac895,
+.notice-section.data-v-722ac895 {
+	background: white;
+	margin: 20rpx;
+	border-radius: 20rpx;
+	padding: 30rpx;
+	box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+.section-title.data-v-722ac895 {
+	margin-bottom: 30rpx;
+	padding-bottom: 20rpx;
+	border-bottom: 2rpx solid #f0f0f0;
+}
+.title-text.data-v-722ac895 {
+	font-size: 32rpx;
+	font-weight: bold;
+	color: #333;
+}
+.info-list.data-v-722ac895 {
+	display: flex;
+	flex-direction: column;
+	gap: 24rpx;
+}
+.info-item.data-v-722ac895 {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+}
+.info-label.data-v-722ac895 {
+	font-size: 28rpx;
+	color: #666;
+	flex-shrink: 0;
+	width: 160rpx;
+}
+.info-value.data-v-722ac895 {
+	font-size: 28rpx;
+	color: #333;
+	flex: 1;
+	text-align: right;
+	word-break: break-all;
+}
+.info-value.price.data-v-722ac895 {
+	color: #ff6b35;
+	font-weight: bold;
+}
+
+/* 须知区域 */
+.notice-list.data-v-722ac895 {
+	display: flex;
+	flex-direction: column;
+	gap: 20rpx;
+}
+.notice-item.data-v-722ac895 {
+	display: flex;
+	align-items: flex-start;
+}
+.notice-number.data-v-722ac895 {
+	width: 40rpx;
+	height: 40rpx;
+	border-radius: 50%;
+	background: #667eea;
+	color: white;
+	font-size: 22rpx;
+	font-weight: bold;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin-right: 20rpx;
+	flex-shrink: 0;
+	margin-top: 4rpx;
+}
+.notice-text.data-v-722ac895 {
+	font-size: 26rpx;
+	color: #666;
+	line-height: 1.6;
+	flex: 1;
+}
+
+/* 底部操作 */
+.bottom-actions.data-v-722ac895 {
+	position: fixed;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	padding: 30rpx;
+	background: white;
+	box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.1);
+	display: flex;
+	gap: 20rpx;
+}
+.action-btn.data-v-722ac895 {
+	flex: 1;
+	height: 80rpx;
+	border: none;
+	border-radius: 40rpx;
+	font-size: 28rpx;
+	font-weight: bold;
+	transition: all 0.3s ease;
+}
+.cancel-btn.data-v-722ac895 {
+	background: #f8f9fa;
+	color: #666;
+	border: 2rpx solid #e9ecef;
+}
+.reschedule-btn.data-v-722ac895 {
+	background: #ffc107;
+	color: white;
+}
+.primary-btn.data-v-722ac895 {
+	background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+	color: white;
+}
+.action-btn.data-v-722ac895:active {
+	transform: translateY(2rpx);
+}
